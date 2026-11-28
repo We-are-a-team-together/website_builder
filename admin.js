@@ -1,6 +1,6 @@
 /**
  * admin.js - Token-Gated Headless Admin Controller
- * Interacts with file.json and GitHub Contents API.
+ * Unlocks via GitHub Personal Access Token alone.
  * Zero hardcoded business names.
  */
 
@@ -37,13 +37,59 @@
       document.getElementById('preview-site-btn')?.addEventListener('click', () => this.applyLivePreview());
     }
 
+    /**
+     * Resolves owner, repo, and branch from:
+     * 1. Local file.json repo block (if defined)
+     * 2. GitHub Pages URL (<owner>.github.io/<repo>/...)
+     * 3. Authenticated GitHub /user fallback for owner
+     */
+    async resolveRepoTarget(token) {
+      let owner = '';
+      let repo = '';
+      let branch = 'main';
+
+      try {
+        const localRes = await fetch(`${JSON_FILE_PATH}?v=${Date.now()}`, { cache: 'no-store' });
+        if (localRes.ok) {
+          const localJson = await localRes.json();
+          if (localJson?.repo?.owner) owner = String(localJson.repo.owner).trim();
+          if (localJson?.repo?.name) repo = String(localJson.repo.name).trim();
+          if (localJson?.repo?.branch) branch = String(localJson.repo.branch).trim();
+        }
+      } catch (_) {
+        // Ignore and fall back to URL detection
+      }
+
+      const host = window.location.hostname || '';
+      const segments = window.location.pathname.split('/').filter(Boolean);
+
+      if (!owner && host.endsWith('.github.io')) {
+        owner = host.replace('.github.io', '');
+      }
+
+      if (!repo && host.endsWith('.github.io') && segments.length > 0) {
+        // On GitHub Pages project sites, first path segment is the repository name
+        repo = segments[0];
+      }
+
+      if (!owner) {
+        const userRes = await this.ghRequest('https://api.github.com/user', token);
+        if (userRes.ok) {
+          const userData = await userRes.json();
+          owner = userData?.login || '';
+        }
+      }
+
+      return { owner, repo, branch };
+    }
+
     restoreSessionIfPresent() {
       const saved = sessionStorage.getItem(SESSION_AUTH_KEY);
       if (!saved) return;
       try {
         const parsed = JSON.parse(saved);
-        if (parsed?.owner && parsed?.repo && parsed?.token) {
-          this.verifyAndUnlock(parsed, true);
+        if (parsed?.token) {
+          this.verifyAndUnlock(parsed.token, true);
         }
       } catch (_) {
         sessionStorage.removeItem(SESSION_AUTH_KEY);
@@ -52,26 +98,22 @@
 
     async handleUnlock(event) {
       event.preventDefault();
-      const owner = document.getElementById('gh-owner').value.trim();
-      const repo = document.getElementById('gh-repo').value.trim();
-      const branch = document.getElementById('gh-branch').value.trim() || 'main';
       const token = document.getElementById('gh-token').value.trim();
       const sessionOnly = document.getElementById('gh-session-only').checked;
 
-      if (!owner || !repo || !token) {
-        this.showBanner(this.lockStatus, 'Please provide owner, repository name, and token.', 'error');
+      if (!token) {
+        this.showBanner(this.lockStatus, 'Please enter your GitHub Personal Access Token.', 'error');
         return;
       }
 
-      const authPayload = { owner, repo, branch, token };
       if (sessionOnly) {
-        sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify(authPayload));
+        sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify({ token }));
       }
 
-      await this.verifyAndUnlock(authPayload, false);
+      await this.verifyAndUnlock(token, false);
     }
 
-    async verifyAndUnlock(authPayload, silent) {
+    async verifyAndUnlock(token, silent) {
       const btn = document.getElementById('unlock-btn');
       if (btn) {
         btn.disabled = true;
@@ -79,34 +121,44 @@
       }
 
       try {
-        // 1. Verify token & repository access
-        const repoRes = await this.ghRequest(
-          `https://api.github.com/repos/${encodeURIComponent(authPayload.owner)}/${encodeURIComponent(authPayload.repo)}`,
-          authPayload.token
-        );
-
-        if (!repoRes.ok) {
-          throw new Error('Authentication failed or repository not accessible with this token.');
+        // Verify token validity with GitHub API
+        const userRes = await this.ghRequest('https://api.github.com/user', token);
+        if (!userRes.ok) {
+          throw new Error('Invalid or expired GitHub token.');
         }
 
-        // 2. Fetch current file.json and its blob SHA from GitHub
-        const fileRes = await this.ghRequest(
-          `https://api.github.com/repos/${encodeURIComponent(authPayload.owner)}/${encodeURIComponent(authPayload.repo)}/contents/${JSON_FILE_PATH}?ref=${encodeURIComponent(authPayload.branch)}`,
-          authPayload.token
-        );
+        const target = await this.resolveRepoTarget(token);
+        if (!target.owner || !target.repo) {
+          throw new Error('Could not detect repository owner/name from URL or file.json.');
+        }
 
+        // Verify access to repository & read file.json
+        const repoRes = await this.ghRequest(
+          `https://api.github.com/repos/${encodeURIComponent(target.owner)}/${encodeURIComponent(target.repo)}`,
+          token
+        );
+        if (!repoRes.ok) {
+          throw new Error(`Token does not have access to ${target.owner}/${target.repo}.`);
+        }
+
+        const fileRes = await this.ghRequest(
+          `https://api.github.com/repos/${encodeURIComponent(target.owner)}/${encodeURIComponent(target.repo)}/contents/${JSON_FILE_PATH}?ref=${encodeURIComponent(target.branch)}`,
+          token
+        );
         if (!fileRes.ok) {
-          throw new Error(`Could not read ${JSON_FILE_PATH} on branch "${authPayload.branch}".`);
+          throw new Error(`Could not read ${JSON_FILE_PATH} on branch "${target.branch}".`);
         }
 
         const fileData = await fileRes.json();
         this.fileSha = fileData.sha;
+        this.draftConfig = JSON.parse(this.decodeBase64Utf8(fileData.content));
+        this.auth = {
+          owner: target.owner,
+          repo: target.repo,
+          branch: target.branch,
+          token
+        };
 
-        const decodedJson = this.decodeBase64Utf8(fileData.content);
-        this.draftConfig = JSON.parse(decodedJson);
-        this.auth = authPayload;
-
-        // Unlock UI
         this.lockScreen.style.display = 'none';
         this.workspace.classList.add('is-unlocked');
         this.updateTopbarTitle();
@@ -114,7 +166,7 @@
         this.renderActiveTab();
 
         if (!silent) {
-          this.showBanner(this.adminStatus, 'Token verified. Configuration loaded from repository.', 'success');
+          this.showBanner(this.adminStatus, 'Token verified. Admin panel unlocked.', 'success');
         }
       } catch (err) {
         sessionStorage.removeItem(SESSION_AUTH_KEY);
@@ -124,7 +176,7 @@
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = 'Verify Token & Unlock Admin';
+          btn.textContent = 'Unlock Admin';
         }
       }
     }
@@ -145,7 +197,7 @@
     updateTopbarTitle() {
       const titleEl = document.getElementById('admin-topbar-title');
       const brandName = this.draftConfig?.brand?.name || 'Site Admin';
-      if (titleEl) {
+      if (titleEl && this.auth) {
         titleEl.textContent = `${brandName} — Admin Manager (${this.auth.owner}/${this.auth.repo})`;
       }
     }
@@ -182,30 +234,14 @@
       this.editorMount.innerHTML = '';
 
       switch (this.activeTab) {
-        case 'brand':
-          this.renderBrandTab();
-          break;
-        case 'theme':
-          this.renderThemeTab();
-          break;
-        case 'contact':
-          this.renderContactTab();
-          break;
-        case 'home':
-          this.renderHomeTab();
-          break;
-        case 'services':
-          this.renderServicesTab();
-          break;
-        case 'projects':
-          this.renderProjectsTab();
-          break;
-        case 'accreditations':
-          this.renderAccreditationsAndClientsTab();
-          break;
-        case 'raw':
-          this.renderRawJsonTab();
-          break;
+        case 'brand': this.renderBrandTab(); break;
+        case 'theme': this.renderThemeTab(); break;
+        case 'contact': this.renderContactTab(); break;
+        case 'home': this.renderHomeTab(); break;
+        case 'services': this.renderServicesTab(); break;
+        case 'projects': this.renderProjectsTab(); break;
+        case 'accreditations': this.renderAccreditationsAndClientsTab(); break;
+        case 'raw': this.renderRawJsonTab(); break;
       }
     }
 
@@ -566,11 +602,6 @@
       });
     }
 
-    /**
-     * Reusable device file upload control:
-     * Reads selected file from device, commits binary image directly to repo under assets/uploads/,
-     * and writes the resulting repo relative path back into draftConfig.
-     */
     mountImageUploader(container, labelText, currentPath, onPathUpdated) {
       if (!container) return;
 
@@ -620,13 +651,12 @@
           pathInput.value = repoPath;
           onPathUpdated(repoPath);
 
-          const dataUrl = `data:${file.type || 'image/png'};base64,${base64Content}`;
-          previewImg.src = dataUrl;
+          previewImg.src = `data:${file.type || 'image/png'};base64,${base64Content}`;
           previewImg.style.display = 'block';
 
           this.showBanner(
             this.adminStatus,
-            `Uploaded image to "${repoPath}". Remember to click "Save & Push file.json" to save the link.`,
+            `Uploaded image to "${repoPath}". Click "Save & Push file.json" to save the link.`,
             'success'
           );
         } catch (err) {
@@ -651,7 +681,6 @@
         const jsonString = JSON.stringify(this.draftConfig, null, 2);
         const base64Json = this.encodeUtf8ToBase64(jsonString);
 
-        // Refresh latest SHA before writing to avoid conflict errors
         const latestRes = await this.ghRequest(
           `https://api.github.com/repos/${encodeURIComponent(this.auth.owner)}/${encodeURIComponent(this.auth.repo)}/contents/${JSON_FILE_PATH}?ref=${encodeURIComponent(this.auth.branch)}`,
           this.auth.token
