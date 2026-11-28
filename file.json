@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "lastUpdated": "2026-11-27T20:00:00Z"
+  },
+  "brand": {
+    "name": "Unicraft Solutions",
+    "shortName": "Unicraft",
+    "tagline": "Precision Facades, Glazing & Aerial Inspection",
+    "logoUrl": "assets/logo.svg",
+    "faviconUrl": "assets/favicon.ico",
+    "companyNumber": "00000000",
+    "vatNumber": "GB000000000",
+    "copyrightHolder": "Unicraft Solutions Ltd"
+  },
+  "theme": {
+    "primaryColor": "#0F172A",
+    "secondaryColor": "#D97706",
+    "accentColor": "#38BDF8",
+    "backgroundColor": "#FFFFFF",
+    "surfaceColor": "#F8FAFC",
+    "textColor": "#1E293B",
+    "mutedTextColor": "#64748B",
+    "borderColor": "#E2E8F0",
+    "borderRadius": "6px",
+    "containerMaxWidth": "1280px"
+  },
+  "typography": {
+    "headingFont": "'Inter', system-ui, -apple-system, sans-serif",
+    "bodyFont": "'Inter', system-ui, -apple-system, sans-serif",
+    "baseFontSize": "16px",
+    "headingWeight": "700"
+  },
+  "contact": {
+    "email": "enquiries@unicraftsolutions.ltd",
+    "careersEmail": "careers@unicraftsolutions.ltd",
+    "phone": "+44 (0) 1234 567890",
+    "phoneHref": "tel:+441234567890",
+    "address": "Unit 4, Industrial Park, United Kingdom",
+    "workingHours": "Mon–Fri: 07:30 – 17:30",
+    "socials": [
+      { "platform": "LinkedIn", "url": "https://linkedin.com", "icon": "linkedin" },
+      { "platform": "Instagram", "url": "https://instagram.com", "icon": "instagram" }
+    ]
+  },
+  "navigation": [
+    { "id": "home", "label": "Home", "href": "index.html", "visible": true },
+    { "id": "services", "label": "Services", "href": "services.html", "visible": true },
+    { "id": "projects", "label": "Projects", "href": "projects.html", "visible": true },
+    { "id": "gallery", "label": "Gallery", "href": "gallery.html", "visible": true },
+    { "id": "about", "label": "About", "href": "about.html", "visible": true },
+    { "id": "accreditations", "label": "Accreditations", "href": "accreditations.html", "visible": true },
+    { "id": "clients", "label": "Past Clients", "href": "clients.html", "visible": true },
+    { "id": "contact", "label": "Contact", "href": "contact.html", "visible": true }
+  ],
+  "persistentWidget": {
+    "enabled": true,
+    "label": "Get a Quote",
+    "sublabel": "Speak to our team",
+    "targetHref": "contact.html",
+    "position": "bottom-right",
+    "backgroundColor": "#D97706",
+    "textColor": "#FFFFFF",
+    "hideOnPages": ["contact"]
+  },
+  "pages": {
+    "home": {
+      "seo": {
+        "title": "Home | Architectural Facades, Glazing & Drone Surveys",
+        "description": "Specialist exterior envelope contractors delivering cladding, curtain walling, glazing, roofing, and drone inspections."
+      },
+      "hero": {
+        "videoUrl": "assets/videos/drone-hero-loop.mp4",
+        "posterUrl": "assets/images/drone-hero-poster.jpg",
+        "overlayOpacity": "0.55",
+        "eyebrow": "Specialist Building Envelope Contractors",
+        "headline": "Engineering Modern Skylines From Ground to Roof",
+        "subheadline": "End-to-end cladding, curtain walling, structural glazing, and high-definition aerial drone diagnostics.",
+        "primaryCta": { "label": "Explore Our Services", "href": "services.html" },
+        "secondaryCta": { "label": "View Recent Projects", "href": "projects.html" }
+      },
+      "highlights": [
+        { "metric": "100%", "label": "Safety & QA Compliance" },
+        { "metric": "4K", "label": "Aerial Drone Diagnostics" },
+        { "metric": "UK-Wide", "label": "Commercial & Residential Delivery" }
+      ],
+      "featuredServicesTitle": "Core Envelope Capabilities",
+      "featuredProjectsTitle": "Flagship Installations"
+    },
+    "services": {
+      "seo": {
+        "title": "Services | Cladding, Curtain Walling, Glazing & Roofing",
+        "description": "Comprehensive building facade, roofing, and drone survey services."
+      },
+      "header": {
+        "eyebrow": "Our Expertise",
+        "title": "Complete Building Envelope Solutions",
+        "subtitle": "Precision installation, remediation, and inspection across commercial and high-rise developments."
+      },
+      "items": [
+        {
+          "id": "cladding",
+          "title": "Architectural Cladding & EWI",
+          "summary": "Rainscreen cladding systems, external wall insulation, and fire-compliant facade remediation.",
+          "features": ["A1/A2 Non-Combustible Systems", "Aluminium, Terracotta & Fibre Cement", "Full Cavity Barrier Installation"],
+          "imageUrl": "assets/images/service-cladding.jpg"
+        },
+        {
+          "id": "curtain-walling",
+          "title": "Curtain Walling",
+          "summary": "Stick and unitised aluminium curtain wall facades engineered for thermal and acoustic performance.",
+          "features": ["Unitised & Stick Systems", "Structural Silicone Glazing", "Weathertightness Testing"],
+          "imageUrl": "assets/images/service-curtain-wall.jpg"
+        },
+        {
+          "id": "glazing",
+          "title": "Commercial & Structural Glazing",
+          "summary": "High-specification architectural windows, rooflights, and bespoke structural glass installations.",
+          "features": ["Solar Control & Acoustic Glass", "High-Rise Window Replacement", "Bespoke Atriums & Canopies"],
+          "imageUrl": "assets/images/service-glazing.jpg"
+        },
+        {
+          "id": "roofing",
+          "title": "Commercial Roofing Systems",
+          "summary": "Flat, pitched, and green roofing solutions designed for long-term structural durability.",
+          "features": ["Single-Ply & Hot Melt Membranes", "Standing Seam Metal Roofing", "Thermal Upgrades & Drainage"],
+          "imageUrl": "assets/images/service-roofing.jpg"
+        },
+        {
+          "id": "drone-surveys",
+          "title": "Aerial Drone Surveys & Media",
+          "summary": "CAA-compliant drone inspections eliminating scaffolding costs for high-level diagnostics.",
+          "features": ["4K High-Resolution Visual Audits", "Thermal Imaging & Leak Detection", "Progress Tracking & Marketing Loops"],
+          "imageUrl": "assets/images/service-drone.jpg"
+        }
+      ]
+    },
+    "projects": {
+      "seo": {
+        "title": "Projects | Proven Facade & Glazing Case Studies",
+        "description": "Explore our completed cladding, glazing, and roofing projects."
+      },
+      "header": {
+        "eyebrow": "Track Record",
+        "title": "Delivered Projects",
+        "subtitle": "Detailed breakdowns of complex facade and envelope packages delivered on programme."
+      },
+      "items": [
+        {
+          "id": "proj-01",
+          "title": "Commercial Skyline Tower",
+          "location": "London, UK",
+          "category": "Curtain Walling & Glazing",
+          "status": "Completed",
+          "summary": "Full unitised curtain wall installation and high-level drone QA verification across 18 storeys.",
+          "scope": ["4,200 m² Curtain Walling", "Acoustic Triple Glazing", "Full Drone Inspection Sign-Off"],
+          "beforeImage": "assets/images/proj1-before.jpg",
+          "afterImage": "assets/images/proj1-after.jpg"
+        },
+        {
+          "id": "proj-02",
+          "title": "Harbourside Residential Quarter",
+          "location": "South Coast, UK",
+          "category": "Cladding & Roofing",
+          "status": "Completed",
+          "summary": "Complete facade remediation replacing legacy systems with A1 non-combustible rainscreen cladding.",
+          "scope": ["A1 Rainscreen Cladding", "Cavity Fire Barriers", "Single-Ply Roof Overhaul"],
+          "beforeImage": "assets/images/proj2-before.jpg",
+          "afterImage": "assets/images/proj2-after.jpg"
+        }
+      ]
+    },
+    "gallery": {
+      "seo": {
+        "title": "Gallery | Site Photography & Drone Footage",
+        "description": "High-resolution site photography and aerial drone video loops."
+      },
+      "header": {
+        "eyebrow": "Visual Hub",
+        "title": "Site & Aerial Gallery",
+        "subtitle": "Filter through high-resolution installation photography and aerial drone footage."
+      },
+      "categories": ["All", "Drone Footage", "Cladding", "Curtain Walling", "Glazing", "Roofing"],
+      "media": [
+        {
+          "id": "media-01",
+          "type": "video",
+          "category": "Drone Footage",
+          "title": "High-Rise Envelope Flyover",
+          "src": "assets/videos/drone-clip-1.mp4",
+          "poster": "assets/images/gallery-1.jpg"
+        },
+        {
+          "id": "media-02",
+          "type": "image",
+          "category": "Cladding",
+          "title": "Aluminium Rainscreen Detailing",
+          "src": "assets/images/gallery-2.jpg"
+        },
+        {
+          "id": "media-03",
+          "type": "image",
+          "category": "Curtain Walling",
+          "title": "Structural Glass Facade Elevation",
+          "src": "assets/images/gallery-3.jpg"
+        }
+      ]
+    },
+    "about": {
+      "seo": {
+        "title": "About Us | Mission, Standards & Craftsmanship",
+        "description": "Learn about our commitment to building envelope quality and safety."
+      },
+      "header": {
+        "eyebrow": "Who We Are",
+        "title": "Built on Craftsmanship & Accountability",
+        "subtitle": "Combining hands-on trade mastery with modern aerial diagnostics and rigorous site management."
+      },
+      "mission": "To deliver zero-defect building envelopes through transparent site management, certified craftsmanship, and innovative aerial inspection technology.",
+      "story": "Founded by experienced facade and envelope specialists, our team bridges the gap between complex architectural design and practical, safe on-site execution.",
+      "values": [
+        { "title": "True Craftsmanship", "description": "Every bracket, membrane, and seal is installed and inspected to manufacturer specification." },
+        { "title": "Uncompromising Safety", "description": "Strict adherence to UK CDM regulations, temporary works protocols, and site safety standards." },
+        { "title": "Transparent Reporting", "description": "Photographic QA records and 4K drone documentation at every project milestone." }
+      ]
+    },
+    "accreditations": {
+      "seo": {
+        "title": "Accreditations & Compliance | Safety & Industry Standards",
+        "description": "Our health, safety, and construction industry certifications."
+      },
+      "header": {
+        "eyebrow": "Compliance & Assurance",
+        "title": "Accreditations & Standards",
+        "subtitle": "Independently audited for health, safety, environmental, and quality management."
+      },
+      "items": [
+        {
+          "name": "CHAS Accredited Contractor",
+          "code": "Health & Safety",
+          "description": "Verified compliance with UK health and safety legislation and SSIP core criteria.",
+          "badgeUrl": "assets/images/badge-chas.png"
+        },
+        {
+          "name": "Constructionline Gold",
+          "code": "PAS 91 Verified",
+          "description": "Pre-qualified across environmental management, quality management, and equal opportunities.",
+          "badgeUrl": "assets/images/badge-constructionline.png"
+        },
+        {
+          "name": "CAA Operational Authorisation",
+          "code": "Aerial Operations",
+          "description": "Civil Aviation Authority approved commercial drone operations and aerial surveys.",
+          "badgeUrl": "assets/images/badge-caa.png"
+        },
+        {
+          "name": "SMSTS & CSCS Certified Management",
+          "code": "Site Leadership",
+          "description": "100% of site managers and supervisors hold current SMSTS, Temporary Works, and CSCS cards.",
+          "badgeUrl": "assets/images/badge-cscs.png"
+        }
+      ]
+    },
+    "clients": {
+      "seo": {
+        "title": "Past Clients & Testimonials | B2B Partnerships",
+        "description": "Principal contractors, developers, and property managers we partner with."
+      },
+      "header": {
+        "eyebrow": "Trusted Partnerships",
+        "title": "Clients & Testimonials",
+        "subtitle": "Delivering repeat envelope packages for main contractors, developers, and asset managers."
+      },
+      "logos": [
+        { "name": "Apex Developments", "logoUrl": "assets/images/client-1.png" },
+        { "name": "Meridian Construction Group", "logoUrl": "assets/images/client-2.png" },
+        { "name": "Sterling Property Management", "logoUrl": "assets/images/client-3.png" }
+      ],
+      "testimonials": [
+        {
+          "quote": "Their facade remediation team delivered ahead of programme with spotless QA documentation and zero safety incidents.",
+          "author": "Project Director",
+          "company": "Meridian Construction Group"
+        },
+        {
+          "quote": "The pre-works drone survey identified water ingress points we would have missed without full perimeter scaffolding.",
+          "author": "Senior Building Surveyor",
+          "company": "Sterling Property Management"
+        }
+      ]
+    },
+    "contact": {
+      "seo": {
+        "title": "Contact & Careers | Enquiries & Applications",
+        "description": "Get in touch for tender enquiries, drone surveys, or career opportunities."
+      },
+      "header": {
+        "eyebrow": "Start a Conversation",
+        "title": "Contact Our Team",
+        "subtitle": "Submit a project tender enquiry, book an aerial drone survey, or apply to join our site teams."
+      },
+      "enquiryForm": {
+        "formEndpoint": "https://formsubmit.co/enquiries@unicraftsolutions.ltd",
+        "subjectOptions": [
+          "New Project / Tender Enquiry",
+          "Cladding & Facade Remediation",
+          "Curtain Walling & Glazing",
+          "Commercial Roofing",
+          "Aerial Drone Survey",
+          "General Enquiry"
+        ]
+      },
+      "careersSection": {
+        "enabled": true,
+        "title": "Careers & Subcontractor Registration",
+        "subtitle": "We are always looking for skilled facade installers, glaziers, roofers, and site supervisors.",
+        "roles": [
+          "Experienced Rainscreen Cladding Installers",
+          "Curtain Walling & Glazing Fixers",
+          "Site Supervisors (SSSTS / SMSTS)"
+        ]
+      }
+    }
+  }
+}
