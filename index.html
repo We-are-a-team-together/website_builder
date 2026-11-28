@@ -20,35 +20,33 @@
       --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-size-base: 16px;
       --font-weight-heading: 700;
+      --top-header-height: 64px;
+      --bottom-bar-height: 54px;
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html,
     body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
       font-family: var(--font-body);
       font-size: var(--font-size-base);
-      background-color: var(--color-bg);
-      color: var(--color-text);
-      line-height: 1.6;
-      overflow-x: hidden;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      line-height: 1.5;
     }
 
-    h1, h2, h3, h4, h5 {
+    h1, h2, h3 {
       font-family: var(--font-heading);
       font-weight: var(--font-weight-heading);
-      line-height: 1.2;
+      line-height: 1.15;
       margin-top: 0;
-    }
-
-    a {
-      color: inherit;
     }
 
     .container {
@@ -58,138 +56,47 @@
       padding: 0 24px;
     }
 
-    /* Navigation Bar */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background-color: var(--color-primary);
-      color: #FFFFFF;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .site-nav-inner {
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: 14px 24px;
+    .landing-stage {
+      position: relative;
+      width: 100%;
+      height: calc(100dvh - var(--top-header-height) - var(--bottom-bar-height));
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .site-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      font-family: var(--font-heading);
-      font-weight: var(--font-weight-heading);
-      font-size: 1.15rem;
-      color: #FFFFFF;
-    }
-
-    .site-logo {
-      height: 36px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .nav-menu {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.85);
-      padding: 6px 2px;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: #FFFFFF;
-      border-bottom-color: var(--color-secondary);
-    }
-
-    .nav-toggle {
-      display: none;
       flex-direction: column;
       justify-content: center;
-      gap: 5px;
-      width: 40px;
-      height: 40px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: var(--radius-base);
-      cursor: pointer;
-      padding: 8px;
-    }
-
-    .nav-toggle span {
-      display: block;
-      height: 2px;
-      width: 100%;
-      background: #FFFFFF;
-    }
-
-    @media (max-width: 900px) {
-      .nav-toggle {
-        display: flex;
-      }
-
-      .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--color-primary);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 12px 24px 20px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      }
-
-      .nav-menu.is-open {
-        display: flex;
-      }
-
-      .nav-link {
-        display: block;
-        padding: 10px 0;
-      }
-    }
-
-    /* Full-Width Drone Video Hero */
-    .hero-section {
-      position: relative;
-      min-height: 78vh;
-      max-height: 860px;
-      width: 100%;
-      display: flex;
-      align-items: center;
       overflow: hidden;
       background-color: var(--color-primary);
-      color: #FFFFFF;
     }
 
-    .hero-video {
+    .hero-poster-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       z-index: 0;
+      opacity: 0.45;
+    }
+
+    .hero-yt-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-yt-iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 177.78vh;
+      height: 100vh;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      border: 0;
     }
 
     .hero-overlay {
@@ -197,64 +104,59 @@
       inset: 0;
       background: linear-gradient(
         110deg,
-        rgba(15, 23, 42, 0.82) 0%,
-        rgba(15, 23, 42, 0.58) 55%,
-        rgba(15, 23, 42, 0.35) 100%
+        rgba(15, 23, 42, 0.85) 0%,
+        rgba(15, 23, 42, 0.62) 55%,
+        rgba(15, 23, 42, 0.4) 100%
       );
-      z-index: 1;
+      z-index: 2;
     }
 
     .hero-content {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       max-width: 760px;
-      padding: 64px 0;
+      padding: 16px 0 48px;
     }
 
     .hero-eyebrow {
       display: inline-block;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--color-accent);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .hero-headline {
-      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-size: clamp(1.85rem, 4.2vw, 3.25rem);
       color: #FFFFFF;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .hero-subheadline {
-      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+      font-size: clamp(0.95rem, 1.4vw, 1.12rem);
       color: rgba(255, 255, 255, 0.9);
-      margin-bottom: 28px;
-      max-width: 640px;
+      margin-bottom: 22px;
+      max-width: 620px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 24px;
+      padding: 11px 20px;
       border-radius: var(--radius-base);
       font-family: var(--font-heading);
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
     }
 
     .btn-primary {
@@ -263,315 +165,96 @@
     }
 
     .btn-secondary-outline {
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: rgba(255, 255, 255, 0.12);
       color: #FFFFFF;
       border: 1px solid rgba(255, 255, 255, 0.45);
-    }
-
-    /* Highlights Strip */
-    .highlights-strip {
-      background-color: var(--color-primary);
-      color: #FFFFFF;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 28px 0;
-    }
-
-    .highlights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 24px;
-      text-align: center;
-    }
-
-    .highlight-metric {
-      font-family: var(--font-heading);
-      font-size: 1.75rem;
-      font-weight: var(--font-weight-heading);
-      color: var(--color-secondary);
-    }
-
-    .highlight-label {
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.85);
-      margin-top: 4px;
-    }
-
-    /* Sections */
-    .page-section {
-      padding: 72px 0;
-    }
-
-    .page-section.alt-bg {
-      background-color: var(--color-surface);
-      border-top: 1px solid var(--color-border);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-
-    .section-title {
-      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
-      color: var(--color-primary);
-      margin: 0;
-    }
-
-    .section-link {
-      text-decoration: none;
-      font-weight: 600;
-      color: var(--color-secondary);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background-color: var(--color-bg);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-base);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card-media {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      background-color: var(--color-surface);
-    }
-
-    .card-body {
-      padding: 20px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-meta {
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--color-secondary);
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      margin: 0 0 6px;
-      color: var(--color-primary);
-    }
-
-    .card-text {
-      margin: 0;
-      color: var(--color-text-muted);
-      font-size: 0.94rem;
-    }
-
-    /* Footer */
-    .site-footer {
-      background-color: var(--color-primary);
-      color: #FFFFFF;
-      padding-top: 56px;
-    }
-
-    .site-footer-inner {
-      max-width: var(--container-max);
-      margin: 0 auto;
-      padding: 0 24px 40px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 32px;
-    }
-
-    .site-footer h4,
-    .site-footer h5 {
-      color: #FFFFFF;
-      margin-bottom: 12px;
-    }
-
-    .site-footer p,
-    .site-footer a {
-      color: rgba(255, 255, 255, 0.8);
-      font-size: 0.92rem;
-      text-decoration: none;
-    }
-
-    .site-footer a:hover {
-      color: #FFFFFF;
-      text-decoration: underline;
-    }
-
-    .footer-links {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 6px;
-    }
-
-    .site-footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 18px 24px;
-      text-align: center;
-    }
-
-    .site-footer-bottom p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.65);
     }
   </style>
 </head>
 <body data-page="home">
 
-  <!-- Dynamic Navigation Bar -->
+  <!-- Top Fixed Header (Logo + Business Name + "Menu" button for all 8 pages) -->
   <header class="site-header">
     <nav data-component="navbar" aria-label="Primary Navigation"></nav>
   </header>
 
-  <main>
-    <!-- Full-Width Drone Video Loop Hero -->
-    <section class="hero-section" aria-label="Featured Aerial Showcase">
-      <video
-        class="hero-video"
-        autoplay
-        loop
-        muted
-        playsinline
-        data-bind-src="pages.home.hero.videoUrl"
-        poster=""
-      ></video>
-      <div class="hero-overlay" aria-hidden="true"></div>
+  <!-- Static Single-Screen Hero Stage -->
+  <main class="landing-stage" aria-label="Featured Aerial Showcase">
+    <img
+      id="hero-poster-img"
+      class="hero-poster-bg"
+      src=""
+      alt=""
+      onerror="this.style.display='none'"
+    />
 
-      <div class="container hero-content">
-        <span class="hero-eyebrow" data-bind="pages.home.hero.eyebrow"></span>
-        <h1 class="hero-headline" data-bind="pages.home.hero.headline"></h1>
-        <p class="hero-subheadline" data-bind="pages.home.hero.subheadline"></p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" data-bind="pages.home.hero.primaryCta.label" data-bind-href="pages.home.hero.primaryCta.href" href="services.html"></a>
-          <a class="btn btn-secondary-outline" data-bind="pages.home.hero.secondaryCta.label" data-bind-href="pages.home.hero.secondaryCta.href" href="projects.html"></a>
-        </div>
-      </div>
-    </section>
+    <div class="hero-yt-wrap" id="hero-yt-container" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
 
-    <!-- Key Metrics / Highlights Strip -->
-    <section class="highlights-strip" aria-label="Key Capabilities">
-      <div class="container">
-        <div class="highlights-grid" id="home-highlights-grid"></div>
+    <div class="container hero-content">
+      <span class="hero-eyebrow" data-bind="pages.home.hero.eyebrow"></span>
+      <h1 class="hero-headline" data-bind="pages.home.hero.headline"></h1>
+      <p class="hero-subheadline" data-bind="pages.home.hero.subheadline"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" data-bind="pages.home.hero.primaryCta.label" data-bind-href="pages.home.hero.primaryCta.href" href="services.html"></a>
+        <a class="btn btn-secondary-outline" data-bind="pages.home.hero.secondaryCta.label" data-bind-href="pages.home.hero.secondaryCta.href" href="projects.html"></a>
       </div>
-    </section>
-
-    <!-- Featured Services Preview -->
-    <section class="page-section" aria-labelledby="home-services-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="home-services-heading" data-bind="pages.home.featuredServicesTitle"></h2>
-          <a href="services.html" class="section-link">All Services →</a>
-        </div>
-        <div class="cards-grid" id="home-services-grid"></div>
-      </div>
-    </section>
-
-    <!-- Featured Projects Preview -->
-    <section class="page-section alt-bg" aria-labelledby="home-projects-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title" id="home-projects-heading" data-bind="pages.home.featuredProjectsTitle"></h2>
-          <a href="projects.html" class="section-link">All Projects →</a>
-        </div>
-        <div class="cards-grid" id="home-projects-grid"></div>
-      </div>
-    </section>
+    </div>
   </main>
-
-  <!-- Dynamic Footer -->
-  <footer class="site-footer" data-component="footer"></footer>
 
   <script src="core.js"></script>
   <script>
     (function () {
       'use strict';
 
-      function renderHomeSections(config, core) {
+      function extractYouTubeId(url) {
+        if (!url || typeof url !== 'string') return '';
+        const patterns = [
+          /(?:youtu\.be\/)([A-Za-z0-9_-]{6,})/,
+          /(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.+&v=)([A-Za-z0-9_-]{6,})/,
+          /(?:youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/,
+          /(?:youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/
+        ];
+        for (const pattern of patterns) {
+          const match = url.match(pattern);
+          if (match && match[1]) return match[1];
+        }
+        return '';
+      }
+
+      function renderStaticLanding(config, core) {
         if (!config || !core) return;
 
-        // 1. Poster image for hero video loop
-        const videoEl = document.querySelector('.hero-video');
-        const posterUrl = core.get('pages.home.hero.posterUrl');
-        if (videoEl && posterUrl) {
-          videoEl.setAttribute('poster', posterUrl);
+        const posterUrl = core.get('pages.home.hero.posterUrl', '');
+        const posterImg = document.getElementById('hero-poster-img');
+        if (posterImg && posterUrl) {
+          posterImg.src = posterUrl;
+          posterImg.style.display = 'block';
         }
 
-        // 2. Highlights strip
-        const highlights = core.get('pages.home.highlights', []);
-        const highlightsGrid = document.getElementById('home-highlights-grid');
-        if (highlightsGrid && Array.isArray(highlights)) {
-          highlightsGrid.innerHTML = highlights.map(item => `
-            <div>
-              <div class="highlight-metric">${core.escapeHtml(item.metric || '')}</div>
-              <div class="highlight-label">${core.escapeHtml(item.label || '')}</div>
-            </div>
-          `).join('');
-        }
+        const videoUrl = core.get('pages.home.hero.videoUrl', '');
+        const ytId = extractYouTubeId(videoUrl);
+        const ytContainer = document.getElementById('hero-yt-container');
 
-        // 3. Featured Services (up to 3 cards on homepage)
-        const services = core.get('pages.services.items', []);
-        const servicesGrid = document.getElementById('home-services-grid');
-        if (servicesGrid && Array.isArray(services)) {
-          servicesGrid.innerHTML = services.slice(0, 3).map(srv => `
-            <article class="card">
-              ${srv.imageUrl ? `<img src="${core.escapeHtml(srv.imageUrl)}" alt="${core.escapeHtml(srv.title || '')}" class="card-media" onerror="this.style.display='none'">` : ''}
-              <div class="card-body">
-                <div>
-                  <h3 class="card-title">${core.escapeHtml(srv.title || '')}</h3>
-                  <p class="card-text">${core.escapeHtml(srv.summary || '')}</p>
-                </div>
-                <a href="services.html#${core.escapeHtml(srv.id || '')}" class="section-link">Learn more →</a>
-              </div>
-            </article>
-          `).join('');
-        }
-
-        // 4. Featured Projects (up to 3 cards on homepage)
-        const projects = core.get('pages.projects.items', []);
-        const projectsGrid = document.getElementById('home-projects-grid');
-        if (projectsGrid && Array.isArray(projects)) {
-          projectsGrid.innerHTML = projects.slice(0, 3).map(proj => {
-            const imgSrc = proj.afterImage || proj.beforeImage || '';
-            return `
-              <article class="card">
-                ${imgSrc ? `<img src="${core.escapeHtml(imgSrc)}" alt="${core.escapeHtml(proj.title || '')}" class="card-media" onerror="this.style.display='none'">` : ''}
-                <div class="card-body">
-                  <div>
-                    <div class="card-meta">${core.escapeHtml(proj.location || '')} • ${core.escapeHtml(proj.category || '')}</div>
-                    <h3 class="card-title">${core.escapeHtml(proj.title || '')}</h3>
-                    <p class="card-text">${core.escapeHtml(proj.summary || '')}</p>
-                  </div>
-                  <a href="projects.html#${core.escapeHtml(proj.id || '')}" class="section-link">View case study →</a>
-                </div>
-              </article>
-            `;
-          }).join('');
+        if (ytContainer && ytId) {
+          const embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(ytId)}&controls=0&rel=0&modestbranding=1&playsinline=1`;
+          ytContainer.innerHTML = `
+            <iframe
+              class="hero-yt-iframe"
+              src="${embedSrc}"
+              title="Background Aerial Video"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          `;
         }
       }
 
       if (window.SiteCore) {
-        window.SiteCore.onReady(renderHomeSections);
+        window.SiteCore.onReady(renderStaticLanding);
       } else {
         window.addEventListener('sitecore:ready', (e) => {
-          renderHomeSections(e.detail?.config, window.SiteCore);
+          renderStaticLanding(e.detail?.config, window.SiteCore);
         });
       }
     })();
