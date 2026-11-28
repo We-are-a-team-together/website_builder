@@ -1,13 +1,6 @@
 /**
  * core.js - Modular Headless Website Engine
  * Single Source of Truth: file.json
- * Responsibilities:
- *  1. Fetch & cache-bust file.json (with optional local preview override for admin.js)
- *  2. Inject dynamic CSS variables (:root) for branding, colours & typography
- *  3. Detect active page route across the 8+ page architecture
- *  4. Render shared Navigation, Footer & Persistent Contact CTA Widget
- *  5. Auto-bind text, attributes, images, videos, and lists via data-* attributes
- *  6. Expose window.SiteCore API so page modules & admin.js interact cleanly
  */
 
 (function () {
@@ -23,10 +16,6 @@
       this.listeners = [];
     }
 
-    /**
-     * Detects which page is currently active based on <body data-page="...">
-     * or falls back to parsing window.location.pathname.
-     */
     detectPageId() {
       const bodyAttr = document.body?.getAttribute('data-page');
       if (bodyAttr) return bodyAttr.trim().toLowerCase();
@@ -36,16 +25,11 @@
       return cleanName === '' || cleanName === 'index' ? 'home' : cleanName;
     }
 
-    /**
-     * Loads configuration from sessionStorage (if admin live-preview is active)
-     * or fetches file.json with a timestamp query to bypass browser caching.
-     */
     async init() {
       try {
         const previewData = sessionStorage.getItem(PREVIEW_STORAGE_KEY);
         if (previewData) {
           this.config = JSON.parse(previewData);
-          console.info('[SiteCore] Loaded live preview configuration from session.');
         } else {
           const response = await fetch(`${CONFIG_PATH}?v=${Date.now()}`, {
             cache: 'no-store'
@@ -56,22 +40,20 @@
           this.config = await response.json();
         }
 
+        this.injectGlobalLayoutStyles();
         this.applyThemeVariables();
         this.applySEO();
         this.renderNavigation();
+        this.renderBottomQuickBar();
         this.renderFooter();
         this.bindDeclarativeElements();
         this.renderPersistentContactWidget();
         this.notifyReady();
       } catch (error) {
         console.error('[SiteCore] Initialisation error:', error);
-        this.renderFatalFallback(error.message);
       }
     }
 
-    /**
-     * Resolves dot-notation paths like "pages.home.hero.headline" from file.json
-     */
     get(path, fallback = '') {
       if (!this.config || !path) return fallback;
       const value = path.split('.').reduce((acc, key) => {
@@ -80,9 +62,152 @@
       return value !== undefined ? value : fallback;
     }
 
-    /**
-     * Injects theme & typography tokens into :root CSS custom properties
-     */
+    injectGlobalLayoutStyles() {
+      if (document.getElementById('sitecore-layout-css')) return;
+      const style = document.createElement('style');
+      style.id = 'sitecore-layout-css';
+      style.textContent = `
+        :root {
+          --top-header-height: 64px;
+          --bottom-bar-height: 54px;
+        }
+        body {
+          padding-top: var(--top-header-height);
+          padding-bottom: var(--bottom-bar-height);
+        }
+        .site-header {
+          position: fixed !important;
+          top: 0 !important;
+          left: 0 !important;
+          right: 0 !important;
+          bottom: auto !important;
+          height: var(--top-header-height);
+          z-index: 1000;
+          background-color: var(--color-primary, #0F172A);
+          color: #FFFFFF;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+          display: flex;
+          align-items: center;
+        }
+        .site-header nav {
+          width: 100%;
+        }
+        .site-nav-inner {
+          max-width: var(--container-max, 1280px);
+          margin: 0 auto;
+          padding: 0 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+        }
+        .site-brand {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          text-decoration: none;
+          font-family: var(--font-heading, sans-serif);
+          font-weight: 700;
+          font-size: 1.08rem;
+          color: #FFFFFF;
+          white-space: nowrap;
+        }
+        .site-logo {
+          height: 34px;
+          width: auto;
+          object-fit: contain;
+        }
+        .menu-trigger-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 14px;
+          border-radius: var(--radius-base, 6px);
+          border: 1px solid rgba(255, 255, 255, 0.35);
+          background: rgba(255, 255, 255, 0.08);
+          color: #FFFFFF;
+          font-family: var(--font-heading, sans-serif);
+          font-size: 0.9rem;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .menu-trigger-btn:hover {
+          background: rgba(255, 255, 255, 0.16);
+        }
+        .all-pages-drawer {
+          display: none;
+          position: fixed;
+          top: var(--top-header-height);
+          right: 16px;
+          width: min(300px, calc(100vw - 32px));
+          max-height: calc(100dvh - var(--top-header-height) - var(--bottom-bar-height) - 16px);
+          overflow-y: auto;
+          background-color: var(--color-primary, #0F172A);
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          border-radius: var(--radius-base, 6px);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+          padding: 10px;
+          z-index: 1001;
+          list-style: none;
+          margin: 0;
+        }
+        .all-pages-drawer.is-open {
+          display: block;
+        }
+        .all-pages-drawer li a {
+          display: block;
+          padding: 11px 14px;
+          border-radius: 4px;
+          text-decoration: none;
+          color: rgba(255, 255, 255, 0.9);
+          font-size: 0.95rem;
+          font-weight: 500;
+        }
+        .all-pages-drawer li a:hover,
+        .all-pages-drawer li a.active {
+          background-color: var(--color-secondary, #D97706);
+          color: #FFFFFF;
+          font-weight: 700;
+        }
+        .bottom-quick-bar {
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          height: var(--bottom-bar-height);
+          z-index: 999;
+          background-color: var(--color-primary, #0F172A);
+          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          padding: 0 8px;
+          gap: 4px;
+        }
+        .bottom-quick-link {
+          flex: 1;
+          text-align: center;
+          text-decoration: none;
+          color: rgba(255, 255, 255, 0.88);
+          font-family: var(--font-heading, sans-serif);
+          font-size: clamp(0.74rem, 2.5vw, 0.9rem);
+          font-weight: 600;
+          padding: 8px 4px;
+          border-radius: 4px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .bottom-quick-link:hover,
+        .bottom-quick-link.active {
+          background-color: var(--color-secondary, #D97706);
+          color: #FFFFFF;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
     applyThemeVariables() {
       const root = document.documentElement;
       const theme = this.config.theme || {};
@@ -110,9 +235,6 @@
       });
     }
 
-    /**
-     * Updates document <title>, meta description, and favicon dynamically
-     */
     applySEO() {
       const brandName = this.get('brand.name', 'Website');
       const pageTitle = this.get(`pages.${this.currentPageId}.seo.title`);
@@ -143,23 +265,24 @@
     }
 
     /**
-     * Renders primary navigation inside any container marked with [data-component="navbar"]
+     * Top Header: Business Logo + Name on left, "Menu" button on right
+     * revealing all 8 pages from file.json.
      */
     renderNavigation() {
       const navContainers = document.querySelectorAll('[data-component="navbar"]');
       if (!navContainers.length) return;
 
-      const navItems = (this.config.navigation || []).filter(item => item.visible !== false);
+      const allPages = (this.config.navigation || []).filter(item => item.visible !== false);
       const brandName = this.get('brand.name');
       const logoUrl = this.get('brand.logoUrl');
 
       navContainers.forEach(container => {
-        const linksHtml = navItems.map(item => {
+        const linksHtml = allPages.map(item => {
           const isActive = item.id === this.currentPageId;
           return `
             <li>
-              <a href="${this.escapeHtml(item.href)}" 
-                 class="nav-link ${isActive ? 'active' : ''}" 
+              <a href="${this.escapeHtml(item.href)}"
+                 class="${isActive ? 'active' : ''}"
                  ${isActive ? 'aria-current="page"' : ''}>
                 ${this.escapeHtml(item.label)}
               </a>
@@ -173,31 +296,80 @@
               ${logoUrl ? `<img src="${this.escapeHtml(logoUrl)}" alt="${this.escapeHtml(brandName)} Logo" class="site-logo" onerror="this.style.display='none'">` : ''}
               <span class="site-brand-text">${this.escapeHtml(brandName)}</span>
             </a>
-            <button type="button" class="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
-              <span></span><span></span><span></span>
+
+            <button type="button" class="menu-trigger-btn" aria-label="Open All Pages Menu" aria-expanded="false">
+              <span>Menu</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
             </button>
-            <ul class="nav-menu">
+
+            <ul class="all-pages-drawer" role="menu">
               ${linksHtml}
             </ul>
           </div>
         `;
 
-        // Mobile menu toggle handler
-        const toggleBtn = container.querySelector('.nav-toggle');
-        const menu = container.querySelector('.nav-menu');
-        if (toggleBtn && menu) {
-          toggleBtn.addEventListener('click', () => {
-            const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-            toggleBtn.setAttribute('aria-expanded', String(!expanded));
-            menu.classList.toggle('is-open');
+        const triggerBtn = container.querySelector('.menu-trigger-btn');
+        const drawer = container.querySelector('.all-pages-drawer');
+
+        if (triggerBtn && drawer) {
+          triggerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = drawer.classList.toggle('is-open');
+            triggerBtn.setAttribute('aria-expanded', String(isOpen));
+          });
+
+          document.addEventListener('click', (e) => {
+            if (!container.contains(e.target)) {
+              drawer.classList.remove('is-open');
+              triggerBtn.setAttribute('aria-expanded', 'false');
+            }
           });
         }
       });
     }
 
     /**
-     * Renders global footer inside any container marked with [data-component="footer"]
+     * Bottom Quick-Access Navigation Bar:
+     * Flexible bar across the bottom of the screen with direct links
+     * to the 4 primary pages (Services, Projects, Accreditations, Past Clients).
      */
+    renderBottomQuickBar() {
+      if (this.currentPageId === 'admin') return;
+
+      const existing = document.getElementById('bottom-quick-nav-bar');
+      if (existing) existing.remove();
+
+      const fallbackQuickIds = ['services', 'projects', 'accreditations', 'clients'];
+      const configuredBottom = this.config.bottomNav;
+      const items = Array.isArray(configuredBottom) && configuredBottom.length
+        ? configuredBottom.filter(i => i.visible !== false)
+        : (this.config.navigation || []).filter(i => fallbackQuickIds.includes(i.id));
+
+      if (!items.length) return;
+
+      const bar = document.createElement('nav');
+      bar.id = 'bottom-quick-nav-bar';
+      bar.className = 'bottom-quick-bar';
+      bar.setAttribute('aria-label', 'Quick Page Navigation');
+
+      bar.innerHTML = items.map(item => {
+        const isActive = item.id === this.currentPageId;
+        return `
+          <a href="${this.escapeHtml(item.href)}"
+             class="bottom-quick-link ${isActive ? 'active' : ''}"
+             ${isActive ? 'aria-current="page"' : ''}>
+            ${this.escapeHtml(item.label)}
+          </a>
+        `;
+      }).join('');
+
+      document.body.appendChild(bar);
+    }
+
     renderFooter() {
       const footers = document.querySelectorAll('[data-component="footer"]');
       if (!footers.length) return;
@@ -216,7 +388,7 @@
               ${brand.companyNumber ? `<p class="footer-reg">Company No: ${this.escapeHtml(brand.companyNumber)}</p>` : ''}
             </div>
             <div class="footer-col">
-              <h5>Navigation</h5>
+              <h5>Pages</h5>
               <ul class="footer-links">
                 ${navItems.map(i => `<li><a href="${this.escapeHtml(i.href)}">${this.escapeHtml(i.label)}</a></li>`).join('')}
               </ul>
@@ -236,13 +408,6 @@
       });
     }
 
-    /**
-     * Automatically populates any HTML elements using:
-     *  - data-bind="dot.path" (sets textContent)
-     *  - data-bind-html="dot.path" (sets innerHTML for trusted rich text)
-     *  - data-bind-src="dot.path" (sets src for img/video/source)
-     *  - data-bind-href="dot.path" (sets href for anchor links)
-     */
     bindDeclarativeElements(rootEl = document) {
       rootEl.querySelectorAll('[data-bind]').forEach(el => {
         const val = this.get(el.getAttribute('data-bind'));
@@ -270,10 +435,6 @@
       });
     }
 
-    /**
-     * Injects the persistent floating Contact button widget across all pages
-     * unless explicitly hidden for the current route in file.json.
-     */
     renderPersistentContactWidget() {
       const widget = this.config.persistentWidget;
       if (!widget || !widget.enabled) return;
@@ -281,7 +442,6 @@
       const hiddenPages = (widget.hideOnPages || []).map(p => p.toLowerCase());
       if (hiddenPages.includes(this.currentPageId)) return;
 
-      // Remove existing widget if re-rendering
       const existing = document.getElementById('persistent-contact-widget');
       if (existing) existing.remove();
 
@@ -293,46 +453,34 @@
       const isLeft = widget.position === 'bottom-left';
       Object.assign(btn.style, {
         position: 'fixed',
-        bottom: '24px',
-        [isLeft ? 'left' : 'right']: '24px',
-        zIndex: '9999',
+        bottom: '68px',
+        [isLeft ? 'left' : 'right']: '16px',
+        zIndex: '998',
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '10px',
-        padding: '14px 22px',
+        gap: '8px',
+        padding: '11px 18px',
         backgroundColor: widget.backgroundColor || 'var(--color-secondary, #D97706)',
         color: widget.textColor || '#FFFFFF',
         borderRadius: '50px',
         textDecoration: 'none',
         fontFamily: 'var(--font-heading, sans-serif)',
         fontWeight: '600',
-        fontSize: '15px',
-        boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.25)',
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+        fontSize: '14px',
+        boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.3)',
+        transition: 'transform 0.2s ease'
       });
 
       btn.innerHTML = `
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
         <span>${this.escapeHtml(widget.label || 'Contact Us')}</span>
       `;
 
-      btn.addEventListener('mouseenter', () => {
-        btn.style.transform = 'translateY(-3px)';
-        btn.style.boxShadow = '0 14px 30px -5px rgba(0, 0, 0, 0.35)';
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = 'translateY(0)';
-        btn.style.boxShadow = '0 10px 25px -5px rgba(0, 0, 0, 0.25)';
-      });
-
       document.body.appendChild(btn);
     }
 
-    /**
-     * Allows page-specific scripts to register callbacks once file.json is loaded
-     */
     onReady(callback) {
       if (typeof callback !== 'function') return;
       if (this.config) {
@@ -347,15 +495,13 @@
       window.dispatchEvent(new CustomEvent('sitecore:ready', { detail: { config: this.config } }));
     }
 
-    /**
-     * Used by admin.js to test unsaved changes live across pages before committing to GitHub
-     */
     setPreviewConfig(newConfig) {
       sessionStorage.setItem(PREVIEW_STORAGE_KEY, JSON.stringify(newConfig));
       this.config = newConfig;
       this.applyThemeVariables();
       this.applySEO();
       this.renderNavigation();
+      this.renderBottomQuickBar();
       this.renderFooter();
       this.bindDeclarativeElements();
       this.renderPersistentContactWidget();
@@ -375,13 +521,8 @@
         .replace(/"/g, '"')
         .replace(/'/g, ''');
     }
-
-    renderFatalFallback(message) {
-      console.warn('[SiteCore] Fallback triggered:', message);
-    }
   }
 
-  // Expose globally as window.SiteCore
   window.SiteCore = new SiteCoreEngine();
 
   if (document.readyState === 'loading') {
