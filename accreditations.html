@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accreditations</title>
+  <style>
+    :root {
+      --color-primary: #0F172A;
+      --color-secondary: #D97706;
+      --color-accent: #38BDF8;
+      --color-bg: #FFFFFF;
+      --color-surface: #F8FAFC;
+      --color-text: #1E293B;
+      --color-text-muted: #64748B;
+      --color-border: #E2E8F0;
+      --radius-base: 6px;
+      --container-max: 1280px;
+      --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-size-base: 16px;
+      --font-weight-heading: 700;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--font-size-base);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .site-nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      font-size: 1.15rem;
+      color: #FFFFFF;
+    }
+
+    .site-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #FFFFFF;
+      border-bottom-color: var(--color-secondary);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-base);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--color-primary);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 24px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-menu.is-open {
+        display: flex;
+      }
+
+      .nav-link {
+        display: block;
+        padding: 10px 0;
+      }
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding: 64px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #FFFFFF;
+      margin: 0 0 12px;
+    }
+
+    .page-subtitle {
+      max-width: 720px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.05rem;
+    }
+
+    /* Accreditations Grid */
+    .accreditations-section {
+      padding: 72px 0;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .badge-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .badge-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .badge-logo-box {
+      width: 76px;
+      height: 76px;
+      border-radius: var(--radius-base);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      flex-shrink: 0;
+    }
+
+    .badge-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .badge-code {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-base);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .badge-title {
+      font-size: 1.25rem;
+      color: var(--color-primary);
+      margin: 0 0 8px;
+    }
+
+    .badge-desc {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Compliance Pack Banner */
+    .compliance-cta {
+      margin-top: 48px;
+      padding: 32px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-radius: var(--radius-base);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .compliance-cta h2 {
+      color: #FFFFFF;
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+
+    .compliance-cta p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: var(--radius-base);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      background-color: var(--color-secondary);
+      color: #FFFFFF;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding-top: 56px;
+    }
+
+    .site-footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+
+    .site-footer h4,
+    .site-footer h5 {
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .site-footer p,
+    .site-footer a {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .site-footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 24px;
+      text-align: center;
+    }
+
+    .site-footer-bottom p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body data-page="accreditations">
+
+  <!-- Dynamic Navigation Bar -->
+  <header class="site-header">
+    <nav data-component="navbar" aria-label="Primary Navigation"></nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="page-eyebrow" data-bind="pages.accreditations.header.eyebrow"></span>
+        <h1 class="page-title" data-bind="pages.accreditations.header.title"></h1>
+        <p class="page-subtitle" data-bind="pages.accreditations.header.subtitle"></p>
+      </div>
+    </section>
+
+    <!-- Accreditations & Standards -->
+    <section class="accreditations-section" aria-label="Certifications and Standards">
+      <div class="container">
+        <div class="badges-grid" id="accreditations-grid"></div>
+
+        <div class="compliance-cta">
+          <div>
+            <h2>Require PQQ or Compliance Documentation?</h2>
+            <p>Request copies of our current insurance schedules, RAMS templates, and certification records.</p>
+          </div>
+          <a href="contact.html?subject=Compliance%20%26%20PQQ%20Pack" class="btn">Request Compliance Pack</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <footer class="site-footer" data-component="footer"></footer>
+
+  <script src="core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function renderAccreditations(config, core) {
+        if (!config || !core) return;
+        const grid = document.getElementById('accreditations-grid');
+        const items = core.get('pages.accreditations.items', []);
+        if (!grid || !Array.isArray(items)) return;
+
+        grid.innerHTML = items.map(item => {
+          const name = core.escapeHtml(item.name || '');
+          const code = core.escapeHtml(item.code || '');
+          const desc = core.escapeHtml(item.description || '');
+          const badgeUrl = core.escapeHtml(item.badgeUrl || '');
+
+          return `
+            <article class="badge-card">
+              <div class="badge-header">
+                ${badgeUrl ? `
+                  <div class="badge-logo-box">
+                    <img src="${badgeUrl}" alt="${name}" onerror="this.parentElement.style.display='none'">
+                  </div>
+                ` : ''}
+                ${code ? `<span class="badge-code">${code}</span>` : ''}
+              </div>
+              <div>
+                <h2 class="badge-title">${name}</h2>
+                <p class="badge-desc">${desc}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      if (window.SiteCore) {
+        window.SiteCore.onReady(renderAccreditations);
+      } else {
+        window.addEventListener('sitecore:ready', (e) => {
+          renderAccreditations(e.detail?.config, window.SiteCore);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
