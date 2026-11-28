@@ -190,35 +190,6 @@
       margin-bottom: 22px;
       max-width: 620px;
     }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 20px;
-      border-radius: var(--radius-base);
-      font-family: var(--font-heading);
-      font-weight: 600;
-      font-size: 0.92rem;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background-color: var(--color-secondary);
-      color: #FFFFFF;
-    }
-
-    .btn-secondary-outline {
-      background-color: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-    }
   </style>
 </head>
 <body data-page="home">
@@ -243,10 +214,6 @@
       <span class="hero-eyebrow" data-bind="pages.home.hero.eyebrow"></span>
       <h1 class="hero-headline" data-bind="pages.home.hero.headline"></h1>
       <p class="hero-subheadline" data-bind="pages.home.hero.subheadline"></p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" data-bind="pages.home.hero.primaryCta.label" data-bind-href="pages.home.hero.primaryCta.href" href="services.html"></a>
-        <a class="btn btn-secondary-outline" data-bind="pages.home.hero.secondaryCta.label" data-bind-href="pages.home.hero.secondaryCta.href" href="projects.html"></a>
-      </div>
     </div>
   </main>
 

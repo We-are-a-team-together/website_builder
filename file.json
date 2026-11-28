@@ -51,6 +51,13 @@
     { "id": "about", "label": "About", "href": "about.html", "visible": true },
     { "id": "accreditations", "label": "Accreditations", "href": "accreditations.html", "visible": true },
     { "id": "clients", "label": "Past Clients", "href": "clients.html", "visible": true },
+    { "id": "contact", "label": "Contact", "href": "contact.html", "visible": true },
+    { "id": "legals", "label": "Legal Notice", "href": "legals.html", "visible": true }
+  ],
+  "bottomNav": [
+    { "id": "services", "label": "Services", "href": "services.html", "visible": true },
+    { "id": "projects", "label": "Projects", "href": "projects.html", "visible": true },
+    { "id": "about", "label": "About", "href": "about.html", "visible": true },
     { "id": "contact", "label": "Contact", "href": "contact.html", "visible": true }
   ],
   "persistentWidget": {
@@ -75,9 +82,7 @@
         "overlayOpacity": "0.55",
         "eyebrow": "Professional Service Excellence",
         "headline": "Delivering Quality & Innovation",
-        "subheadline": "End-to-end professional services and solutions tailored to your needs.",
-        "primaryCta": { "label": "Explore Our Services", "href": "services.html" },
-        "secondaryCta": { "label": "View Recent Projects", "href": "projects.html" }
+        "subheadline": "End-to-end professional services and solutions tailored to your needs."
       },
       "highlights": [
         { "metric": "100%", "label": "Quality Standards" },
@@ -320,6 +325,55 @@
           "Site Supervisors"
         ]
       }
+    },
+    "legals": {
+      "seo": {
+        "title": "Legal Notice | Terms & Conditions",
+        "description": "Terms of service, privacy policy, and legal information."
+      },
+      "header": {
+        "eyebrow": "Legal Information",
+        "title": "Terms & Conditions",
+        "subtitle": "Please read our legal notices, terms of service, and privacy policy."
+      },
+      "termsTitle": "Terms of Service",
+      "privacyTitle": "Privacy Policy",
+      "termsSections": [
+        {
+          "heading": "Acceptance of Terms",
+          "body": "By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement."
+        },
+        {
+          "heading": "Use Licence",
+          "body": "Permission is granted to temporarily download one copy of the materials (information or software) on this website for personal, non-commercial transitory viewing only."
+        },
+        {
+          "heading": "Disclaimer",
+          "body": "The materials on this website are provided on an 'as is' basis. Business Name Limited makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties."
+        },
+        {
+          "heading": "Limitations of Liability",
+          "body": "In no event shall Business Name Limited or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit) arising out of the use or inability to use the materials on this website."
+        }
+      ],
+      "privacySections": [
+        {
+          "heading": "Information We Collect",
+          "body": "We collect information you provide directly such as when you submit contact forms, request quotes, or inquire about our services."
+        },
+        {
+          "heading": "How We Use Information",
+          "body": "We use the information we collect to provide our services, communicate with you, and improve our website and service offerings."
+        },
+        {
+          "heading": "Data Protection",
+          "body": "We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction."
+        },
+        {
+          "heading": "Third-Party Links",
+          "body": "This website may contain links to external websites. We are not responsible for the content, accuracy, or practices of these external sites."
+        }
+      ]
     }
   }
 }

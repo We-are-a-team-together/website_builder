@@ -339,6 +339,7 @@
      */
     renderBottomQuickBar() {
       if (this.currentPageId === 'admin') return;
+      if (this.currentPageId !== 'home') return;
 
       const existing = document.getElementById('bottom-quick-nav-bar');
       if (existing) existing.remove();
@@ -432,6 +433,21 @@
       rootEl.querySelectorAll('[data-bind-href]').forEach(el => {
         const val = this.get(el.getAttribute('data-bind-href'));
         if (val) el.setAttribute('href', val);
+      });
+
+      rootEl.querySelectorAll('[data-bind-color]').forEach(el => {
+        const val = this.get(el.getAttribute('data-bind-color'));
+        if (val) el.style.color = val;
+      });
+
+      rootEl.querySelectorAll('[data-bind-bg-color]').forEach(el => {
+        const val = this.get(el.getAttribute('data-bind-bg-color'));
+        if (val) el.style.backgroundColor = val;
+      });
+
+      rootEl.querySelectorAll('[data-bind-text-align]').forEach(el => {
+        const val = this.get(el.getAttribute('data-bind-text-align'));
+        if (val) el.style.textAlign = val;
       });
     }
 
