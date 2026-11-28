@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery</title>
+  <style>
+    :root {
+      --color-primary: #0F172A;
+      --color-secondary: #D97706;
+      --color-accent: #38BDF8;
+      --color-bg: #FFFFFF;
+      --color-surface: #F8FAFC;
+      --color-text: #1E293B;
+      --color-text-muted: #64748B;
+      --color-border: #E2E8F0;
+      --radius-base: 6px;
+      --container-max: 1280px;
+      --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-size-base: 16px;
+      --font-weight-heading: 700;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--font-size-base);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .site-nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      font-size: 1.15rem;
+      color: #FFFFFF;
+    }
+
+    .site-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #FFFFFF;
+      border-bottom-color: var(--color-secondary);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-base);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--color-primary);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 24px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-menu.is-open {
+        display: flex;
+      }
+
+      .nav-link {
+        display: block;
+        padding: 10px 0;
+      }
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding: 64px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #FFFFFF;
+      margin: 0 0 12px;
+    }
+
+    .page-subtitle {
+      max-width: 720px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.05rem;
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: 72px 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background-color: var(--color-secondary);
+      border-color: var(--color-secondary);
+      color: #FFFFFF;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .media-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.18);
+    }
+
+    .media-thumb-wrap {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      background-color: var(--color-primary);
+      overflow: hidden;
+    }
+
+    .media-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-base);
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .media-caption {
+      padding: 16px 18px;
+    }
+
+    .media-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-secondary);
+      margin-bottom: 4px;
+    }
+
+    .media-title {
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--color-primary);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background-color: rgba(15, 23, 42, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1040px;
+      width: 100%;
+      background-color: var(--color-primary);
+      border-radius: var(--radius-base);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-base);
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-stage img,
+    .lightbox-stage video {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      display: block;
+      background: #000000;
+    }
+
+    .lightbox-meta {
+      padding: 16px 20px;
+      color: #FFFFFF;
+    }
+
+    .lightbox-meta span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .lightbox-meta h3 {
+      margin: 4px 0 0;
+      font-size: 1.15rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding-top: 56px;
+    }
+
+    .site-footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+
+    .site-footer h4,
+    .site-footer h5 {
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .site-footer p,
+    .site-footer a {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .site-footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 24px;
+      text-align: center;
+    }
+
+    .site-footer-bottom p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body data-page="gallery">
+
+  <!-- Dynamic Navigation Bar -->
+  <header class="site-header">
+    <nav data-component="navbar" aria-label="Primary Navigation"></nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="page-eyebrow" data-bind="pages.gallery.header.eyebrow"></span>
+        <h1 class="page-title" data-bind="pages.gallery.header.title"></h1>
+        <p class="page-subtitle" data-bind="pages.gallery.header.subtitle"></p>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-section" aria-label="Site Photography and Drone Footage">
+      <div class="container">
+        <div class="filter-bar" id="gallery-filter-bar" role="group" aria-label="Filter media by category"></div>
+        <div class="media-grid" id="gallery-media-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Media Viewer">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Close Viewer">Close ×</button>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <div class="lightbox-meta">
+        <span id="lightbox-category"></span>
+        <h3 id="lightbox-title"></h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Footer -->
+  <footer class="site-footer" data-component="footer"></footer>
+
+  <script src="core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      let activeCategory = 'All';
+
+      function openLightbox(item, core) {
+        const lightbox = document.getElementById('gallery-lightbox');
+        const stage = document.getElementById('lightbox-stage');
+        const catEl = document.getElementById('lightbox-category');
+        const titleEl = document.getElementById('lightbox-title');
+        if (!lightbox || !stage) return;
+
+        catEl.textContent = item.category || '';
+        titleEl.textContent = item.title || '';
+
+        if (item.type === 'video') {
+          stage.innerHTML = `
+            <video src="${core.escapeHtml(item.src || '')}" poster="${core.escapeHtml(item.poster || '')}" controls autoplay playsinline></video>
+          `;
+        } else {
+          stage.innerHTML = `
+            <img src="${core.escapeHtml(item.src || '')}" alt="${core.escapeHtml(item.title || '')}" />
+          `;
+        }
+
+        lightbox.classList.add('is-open');
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById('gallery-lightbox');
+        const stage = document.getElementById('lightbox-stage');
+        if (lightbox) lightbox.classList.remove('is-open');
+        if (stage) stage.innerHTML = '';
+      }
+
+      function renderGallery(config, core) {
+        if (!config || !core) return;
+
+        const mediaItems = core.get('pages.gallery.media', []);
+        const configuredCategories = core.get('pages.gallery.categories', []);
+        const filterBar = document.getElementById('gallery-filter-bar');
+        const mediaGrid = document.getElementById('gallery-media-grid');
+        if (!filterBar || !mediaGrid || !Array.isArray(mediaItems)) return;
+
+        const categories = Array.isArray(configuredCategories) && configuredCategories.length
+          ? configuredCategories
+          : ['All', ...new Set(mediaItems.map(m => m.category).filter(Boolean))];
+
+        filterBar.innerHTML = categories.map(cat => `
+          <button
+            type="button"
+            class="filter-btn ${activeCategory === cat ? 'active' : ''}"
+            data-category="${core.escapeHtml(cat)}"
+          >
+            ${core.escapeHtml(cat)}
+          </button>
+        `).join('');
+
+        filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-category') || 'All';
+            renderGallery(config, core);
+          });
+        });
+
+        const filtered = activeCategory === 'All'
+          ? mediaItems
+          : mediaItems.filter(m => m.category === activeCategory);
+
+        mediaGrid.innerHTML = filtered.map((item, idx) => {
+          const isVideo = item.type === 'video';
+          const thumbHtml = isVideo
+            ? `<video class="media-thumb" src="${core.escapeHtml(item.src || '')}" poster="${core.escapeHtml(item.poster || '')}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
+            : `<img class="media-thumb" src="${core.escapeHtml(item.src || '')}" alt="${core.escapeHtml(item.title || '')}" onerror="this.style.display='none'" />`;
+
+          return `
+            <article class="media-card" data-media-index="${idx}" tabindex="0" role="button" aria-label="Open ${core.escapeHtml(item.title || 'media')}">
+              <div class="media-thumb-wrap">
+                ${thumbHtml}
+                <span class="media-badge">${isVideo ? 'Drone Video' : 'Photo'}</span>
+              </div>
+              <div class="media-caption">
+                <div class="media-cat">${core.escapeHtml(item.category || '')}</div>
+                <h2 class="media-title">${core.escapeHtml(item.title || '')}</h2>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        mediaGrid.querySelectorAll('.media-card').forEach(card => {
+          const idx = Number(card.getAttribute('data-media-index'));
+          const item = filtered[idx];
+          if (!item) return;
+          card.addEventListener('click', () => openLightbox(item, core));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLightbox(item, core);
+            }
+          });
+        });
+      }
+
+      document.getElementById('lightbox-close-btn')?.addEventListener('click', closeLightbox);
+      document.getElementById('gallery-lightbox')?.addEventListener('click', (e) => {
+        if (e.target.id === 'gallery-lightbox') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      if (window.SiteCore) {
+        window.SiteCore.onReady(renderGallery);
+      } else {
+        window.addEventListener('sitecore:ready', (e) => {
+          renderGallery(e.detail?.config, window.SiteCore);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
