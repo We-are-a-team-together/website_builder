@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About</title>
+  <style>
+    :root {
+      --color-primary: #0F172A;
+      --color-secondary: #D97706;
+      --color-accent: #38BDF8;
+      --color-bg: #FFFFFF;
+      --color-surface: #F8FAFC;
+      --color-text: #1E293B;
+      --color-text-muted: #64748B;
+      --color-border: #E2E8F0;
+      --radius-base: 6px;
+      --container-max: 1280px;
+      --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-size-base: 16px;
+      --font-weight-heading: 700;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--font-size-base);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .site-nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      font-size: 1.15rem;
+      color: #FFFFFF;
+    }
+
+    .site-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #FFFFFF;
+      border-bottom-color: var(--color-secondary);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-base);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--color-primary);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 24px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-menu.is-open {
+        display: flex;
+      }
+
+      .nav-link {
+        display: block;
+        padding: 10px 0;
+      }
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding: 64px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #FFFFFF;
+      margin: 0 0 12px;
+    }
+
+    .page-subtitle {
+      max-width: 720px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.05rem;
+    }
+
+    /* About Content */
+    .about-section {
+      padding: 72px 0;
+    }
+
+    .about-section.alt-bg {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .overview-heading {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+
+    .story-text {
+      font-size: 1.04rem;
+      color: var(--color-text);
+      margin: 0 0 24px;
+    }
+
+    .mission-panel {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding: 32px;
+      border-radius: var(--radius-base);
+      border-left: 4px solid var(--color-secondary);
+    }
+
+    .mission-panel h3 {
+      color: var(--color-accent);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .mission-panel p {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: #FFFFFF;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .value-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      padding: 26px;
+    }
+
+    .value-number {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      margin-bottom: 10px;
+    }
+
+    .value-title {
+      font-size: 1.2rem;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+    }
+
+    .value-desc {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+    }
+
+    .cta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 36px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: var(--radius-base);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--color-secondary);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background-color: var(--color-bg);
+      color: var(--color-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding-top: 56px;
+    }
+
+    .site-footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+
+    .site-footer h4,
+    .site-footer h5 {
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .site-footer p,
+    .site-footer a {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .site-footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 24px;
+      text-align: center;
+    }
+
+    .site-footer-bottom p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body data-page="about">
+
+  <!-- Dynamic Navigation Bar -->
+  <header class="site-header">
+    <nav data-component="navbar" aria-label="Primary Navigation"></nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="page-eyebrow" data-bind="pages.about.header.eyebrow"></span>
+        <h1 class="page-title" data-bind="pages.about.header.title"></h1>
+        <p class="page-subtitle" data-bind="pages.about.header.subtitle"></p>
+      </div>
+    </section>
+
+    <!-- Company Story & Mission -->
+    <section class="about-section" aria-labelledby="about-story-heading">
+      <div class="container">
+        <div class="overview-grid">
+          <div>
+            <span class="section-kicker">Our Background</span>
+            <h2 class="overview-heading" id="about-story-heading" data-bind="brand.name"></h2>
+            <p class="story-text" data-bind="pages.about.story"></p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="accreditations.html" class="btn btn-primary">View Accreditations</a>
+              <a href="projects.html" class="btn btn-outline">Explore Delivered Projects</a>
+            </div>
+          </div>
+
+          <aside class="mission-panel" aria-label="Our Mission">
+            <h3>Our Mission</h3>
+            <p data-bind="pages.about.mission"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Operating Values -->
+    <section class="about-section alt-bg" aria-labelledby="about-values-heading">
+      <div class="container">
+        <span class="section-kicker">How We Operate</span>
+        <h2 class="overview-heading" id="about-values-heading">Core Principles & Standards</h2>
+        <div class="values-grid" id="about-values-grid"></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="about-section">
+      <div class="container">
+        <div class="cta-strip">
+          <div>
+            <h2 style="margin-bottom: 6px; color: var(--color-primary);">Ready to discuss an upcoming package?</h2>
+            <p style="margin: 0; color: var(--color-text-muted);">Speak directly with our commercial and site delivery team.</p>
+          </div>
+          <a href="contact.html" class="btn btn-primary">Contact Our Team</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <footer class="site-footer" data-component="footer"></footer>
+
+  <script src="core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      function renderAboutValues(config, core) {
+        if (!config || !core) return;
+        const grid = document.getElementById('about-values-grid');
+        const values = core.get('pages.about.values', []);
+        if (!grid || !Array.isArray(values)) return;
+
+        grid.innerHTML = values.map((val, idx) => `
+          <article class="value-card">
+            <span class="value-number">0${idx + 1}</span>
+            <h3 class="value-title">${core.escapeHtml(val.title || '')}</h3>
+            <p class="value-desc">${core.escapeHtml(val.description || '')}</p>
+          </article>
+        `).join('');
+      }
+
+      if (window.SiteCore) {
+        window.SiteCore.onReady(renderAboutValues);
+      } else {
+        window.addEventListener('sitecore:ready', (e) => {
+          renderAboutValues(e.detail?.config, window.SiteCore);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
