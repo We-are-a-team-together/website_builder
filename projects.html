@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects</title>
+  <style>
+    :root {
+      --color-primary: #0F172A;
+      --color-secondary: #D97706;
+      --color-accent: #38BDF8;
+      --color-bg: #FFFFFF;
+      --color-surface: #F8FAFC;
+      --color-text: #1E293B;
+      --color-text-muted: #64748B;
+      --color-border: #E2E8F0;
+      --radius-base: 6px;
+      --container-max: 1280px;
+      --font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-size-base: 16px;
+      --font-weight-heading: 700;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--font-size-base);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .site-nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      font-size: 1.15rem;
+      color: #FFFFFF;
+    }
+
+    .site-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #FFFFFF;
+      border-bottom-color: var(--color-secondary);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-base);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--color-primary);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 24px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-menu.is-open {
+        display: flex;
+      }
+
+      .nav-link {
+        display: block;
+        padding: 10px 0;
+      }
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding: 64px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .page-eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #FFFFFF;
+      margin: 0 0 12px;
+    }
+
+    .page-subtitle {
+      max-width: 720px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.05rem;
+    }
+
+    /* Projects Section */
+    .projects-section {
+      padding: 72px 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background-color: var(--color-secondary);
+      border-color: var(--color-secondary);
+      color: #FFFFFF;
+    }
+
+    .projects-list {
+      display: grid;
+      gap: 36px;
+    }
+
+    .project-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      padding: 28px;
+      scroll-margin-top: 84px;
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-secondary);
+    }
+
+    .project-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-base);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .project-title {
+      font-size: 1.65rem;
+      color: var(--color-primary);
+      margin: 0 0 12px;
+    }
+
+    .project-summary {
+      margin: 0 0 24px;
+      color: var(--color-text);
+      max-width: 820px;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .evidence-box {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      overflow: hidden;
+    }
+
+    .evidence-label {
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .evidence-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background-color: var(--color-surface);
+    }
+
+    .project-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .scope-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .scope-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+    }
+
+    .scope-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--color-secondary);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-base);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      background-color: var(--color-secondary);
+      color: #FFFFFF;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding-top: 56px;
+    }
+
+    .site-footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+
+    .site-footer h4,
+    .site-footer h5 {
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .site-footer p,
+    .site-footer a {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .site-footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 24px;
+      text-align: center;
+    }
+
+    .site-footer-bottom p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body data-page="projects">
+
+  <!-- Dynamic Navigation Bar -->
+  <header class="site-header">
+    <nav data-component="navbar" aria-label="Primary Navigation"></nav>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="page-eyebrow" data-bind="pages.projects.header.eyebrow"></span>
+        <h1 class="page-title" data-bind="pages.projects.header.title"></h1>
+        <p class="page-subtitle" data-bind="pages.projects.header.subtitle"></p>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="projects-section" aria-label="Project Case Studies">
+      <div class="container">
+        <div class="filter-bar" id="projects-filter-bar" role="group" aria-label="Filter projects by category"></div>
+        <div class="projects-list" id="projects-showcase-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer -->
+  <footer class="site-footer" data-component="footer"></footer>
+
+  <script src="core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      let activeCategory = 'All';
+
+      function renderProjects(config, core) {
+        if (!config || !core) return;
+
+        const items = core.get('pages.projects.items', []);
+        const filterBar = document.getElementById('projects-filter-bar');
+        const listEl = document.getElementById('projects-showcase-list');
+        if (!filterBar || !listEl || !Array.isArray(items)) return;
+
+        // Build unique category filter buttons
+        const categories = ['All'];
+        items.forEach(p => {
+          if (p.category && !categories.includes(p.category)) {
+            categories.push(p.category);
+          }
+        });
+
+        filterBar.innerHTML = categories.map(cat => `
+          <button
+            type="button"
+            class="filter-btn ${activeCategory === cat ? 'active' : ''}"
+            data-category="${core.escapeHtml(cat)}"
+          >
+            ${core.escapeHtml(cat)}
+          </button>
+        `).join('');
+
+        filterBar.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-category') || 'All';
+            renderProjects(config, core);
+          });
+        });
+
+        const filtered = activeCategory === 'All'
+          ? items
+          : items.filter(p => p.category === activeCategory);
+
+        listEl.innerHTML = filtered.map((proj, idx) => {
+          const idAttr = core.escapeHtml(proj.id || `project-${idx + 1}`);
+          const title = core.escapeHtml(proj.title || '');
+          const location = core.escapeHtml(proj.location || '');
+          const category = core.escapeHtml(proj.category || '');
+          const status = core.escapeHtml(proj.status || '');
+          const summary = core.escapeHtml(proj.summary || '');
+          const beforeImg = core.escapeHtml(proj.beforeImage || '');
+          const afterImg = core.escapeHtml(proj.afterImage || '');
+          const scopeList = Array.isArray(proj.scope) ? proj.scope : [];
+
+          const evidenceBoxes = [];
+          if (beforeImg) {
+            evidenceBoxes.push(`
+              <div class="evidence-box">
+                <div class="evidence-label">Before / Existing Condition</div>
+                <img src="${beforeImg}" alt="${title} - Before" class="evidence-img" onerror="this.parentElement.style.display='none'">
+              </div>
+            `);
+          }
+          if (afterImg) {
+            evidenceBoxes.push(`
+              <div class="evidence-box">
+                <div class="evidence-label">Completed Installation / QA</div>
+                <img src="${afterImg}" alt="${title} - After" class="evidence-img" onerror="this.parentElement.style.display='none'">
+              </div>
+            `);
+          }
+
+          return `
+            <article class="project-card" id="${idAttr}">
+              <div class="project-top">
+                <div class="project-meta">${location}${location && category ? ' • ' : ''}${category}</div>
+                ${status ? `<span class="project-status">${status}</span>` : ''}
+              </div>
+              <h2 class="project-title">${title}</h2>
+              <p class="project-summary">${summary}</p>
+              ${evidenceBoxes.length ? `<div class="evidence-grid">${evidenceBoxes.join('')}</div>` : ''}
+              <div class="project-bottom">
+                <ul class="scope-list">
+                  ${scopeList.map(s => `<li>${core.escapeHtml(s)}</li>`).join('')}
+                </ul>
+                <a href="contact.html?project=${encodeURIComponent(proj.title || '')}" class="btn">Request Similar Scope</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        if (window.location.hash) {
+          const target = document.querySelector(window.location.hash);
+          if (target) {
+            setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
+          }
+        }
+      }
+
+      if (window.SiteCore) {
+        window.SiteCore.onReady(renderProjects);
+      } else {
+        window.addEventListener('sitecore:ready', (e) => {
+          renderProjects(e.detail?.config, window.SiteCore);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
