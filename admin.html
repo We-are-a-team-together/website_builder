@@ -41,7 +41,7 @@
 
     .lock-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       background: var(--surface);
       border-radius: var(--radius);
       padding: 32px;
@@ -271,31 +271,15 @@
 </head>
 <body data-page="admin">
 
-  <!-- Token Gate / Lock Screen -->
+  <!-- Token-Only Lock Screen -->
   <section id="token-lock-screen" class="lock-screen" aria-label="Authentication Required">
     <div class="lock-card">
       <h1>Admin Access Locked</h1>
-      <p>Enter your repository details and GitHub Personal Access Token to unlock the configuration manager.</p>
+      <p>Enter your GitHub Personal Access Token to unlock the admin panel.</p>
 
       <div id="lock-status" class="status-banner" role="alert"></div>
 
       <form id="token-unlock-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="gh-owner">GitHub Owner / Organisation</label>
-            <input type="text" id="gh-owner" required placeholder="e.g. your-org-name" autocomplete="off" />
-          </div>
-          <div class="form-group">
-            <label for="gh-repo">Repository Name</label>
-            <input type="text" id="gh-repo" required placeholder="e.g. unicraft-website" autocomplete="off" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="gh-branch">Branch</label>
-          <input type="text" id="gh-branch" value="main" required />
-        </div>
-
         <div class="form-group">
           <label for="gh-token">GitHub Personal Access Token</label>
           <input type="password" id="gh-token" required placeholder="ghp_... or github_pat_..." autocomplete="off" />
@@ -307,13 +291,13 @@
         </label>
 
         <button type="submit" id="unlock-btn" class="btn btn-primary" style="width: 100%;">
-          Verify Token & Unlock Admin
+          Unlock Admin
         </button>
       </form>
     </div>
   </section>
 
-  <!-- Unlocked Admin Workspace (Only rendered after token verification) -->
+  <!-- Unlocked Admin Workspace -->
   <div id="admin-workspace" class="admin-shell" aria-live="polite">
     <header class="admin-topbar">
       <div class="topbar-title" id="admin-topbar-title">Site Configuration Manager</div>
