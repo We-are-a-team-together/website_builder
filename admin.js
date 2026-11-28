@@ -7,7 +7,7 @@
 (function () {
   'use strict';
 
-  const SESSION_AUTH_KEY = 'unicraft_gh_auth';
+  const SESSION_AUTH_KEY = 'site_gh_auth';
   const JSON_FILE_PATH = 'file.json';
   const UPLOADS_DIR = 'assets/uploads';
 

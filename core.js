@@ -14,7 +14,7 @@
   'use strict';
 
   const CONFIG_PATH = 'file.json';
-  const PREVIEW_STORAGE_KEY = 'unicraft_admin_preview_config';
+  const PREVIEW_STORAGE_KEY = 'site_admin_preview_config';
 
   class SiteCoreEngine {
     constructor() {
@@ -369,11 +369,11 @@
     escapeHtml(str) {
       if (typeof str !== 'string') return str;
       return str
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     renderFatalFallback(message) {
