@@ -1,13 +1,13 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-27T20:00:00Z"
+    "lastUpdated": "2026-11-28T23:00:11.239Z"
   },
   "brand": {
     "name": "Business Name Limited",
     "shortName": "Business",
     "tagline": "Professional Services & Solutions",
-    "logoUrl": "assets/logo.svg",
+    "logoUrl": "assets/uploads/1795906160825-logo.jpg",
     "faviconUrl": "assets/favicon.ico",
     "companyNumber": "00000000",
     "vatNumber": "GB000000000",
@@ -39,26 +39,67 @@
     "address": "Unit 4, Industrial Park, United Kingdom",
     "workingHours": "Mon–Fri: 07:30 – 17:30",
     "socials": [
-      { "platform": "LinkedIn", "url": "https://linkedin.com", "icon": "linkedin" },
-      { "platform": "Instagram", "url": "https://instagram.com", "icon": "instagram" }
+      {
+        "platform": "LinkedIn",
+        "url": "https://linkedin.com",
+        "icon": "linkedin"
+      },
+      {
+        "platform": "Instagram",
+        "url": "https://instagram.com",
+        "icon": "instagram"
+      }
     ]
   },
   "navigation": [
-    { "id": "home", "label": "Home", "href": "index.html", "visible": true },
-    { "id": "services", "label": "Services", "href": "services.html", "visible": true },
-    { "id": "projects", "label": "Projects", "href": "projects.html", "visible": true },
-    { "id": "gallery", "label": "Gallery", "href": "gallery.html", "visible": true },
-    { "id": "about", "label": "About", "href": "about.html", "visible": true },
-    { "id": "accreditations", "label": "Accreditations", "href": "accreditations.html", "visible": true },
-    { "id": "clients", "label": "Past Clients", "href": "clients.html", "visible": true },
-    { "id": "contact", "label": "Contact", "href": "contact.html", "visible": true },
-    { "id": "legals", "label": "Legal Notice", "href": "legals.html", "visible": true }
-  ],
-  "bottomNav": [
-    { "id": "services", "label": "Services", "href": "services.html", "visible": true },
-    { "id": "projects", "label": "Projects", "href": "projects.html", "visible": true },
-    { "id": "about", "label": "About", "href": "about.html", "visible": true },
-    { "id": "contact", "label": "Contact", "href": "contact.html", "visible": true }
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "index.html",
+      "visible": true
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "href": "services.html",
+      "visible": true
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "href": "projects.html",
+      "visible": true
+    },
+    {
+      "id": "gallery",
+      "label": "Gallery",
+      "href": "gallery.html",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "about.html",
+      "visible": true
+    },
+    {
+      "id": "accreditations",
+      "label": "Accreditations",
+      "href": "accreditations.html",
+      "visible": true
+    },
+    {
+      "id": "clients",
+      "label": "Past Clients",
+      "href": "clients.html",
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "href": "contact.html",
+      "visible": true
+    }
   ],
   "persistentWidget": {
     "enabled": true,
@@ -68,7 +109,9 @@
     "position": "bottom-right",
     "backgroundColor": "#D97706",
     "textColor": "#FFFFFF",
-    "hideOnPages": ["contact"]
+    "hideOnPages": [
+      "contact"
+    ]
   },
   "pages": {
     "home": {
@@ -82,12 +125,29 @@
         "overlayOpacity": "0.55",
         "eyebrow": "Professional Service Excellence",
         "headline": "Delivering Quality & Innovation",
-        "subheadline": "End-to-end professional services and solutions tailored to your needs."
+        "subheadline": "End-to-end professional services and solutions tailored to your needs.",
+        "primaryCta": {
+          "label": "Explore Our Services",
+          "href": "services.html"
+        },
+        "secondaryCta": {
+          "label": "View Recent Projects",
+          "href": "projects.html"
+        }
       },
       "highlights": [
-        { "metric": "100%", "label": "Quality Standards" },
-        { "metric": "24/7", "label": "Professional Support" },
-        { "metric": "Global", "label": "Service Delivery" }
+        {
+          "metric": "100%",
+          "label": "Quality Standards"
+        },
+        {
+          "metric": "24/7",
+          "label": "Professional Support"
+        },
+        {
+          "metric": "Global",
+          "label": "Service Delivery"
+        }
       ],
       "featuredServicesTitle": "Our Capabilities",
       "featuredProjectsTitle": "Showcase of Completed Work"
@@ -107,35 +167,55 @@
           "id": "service-01",
           "title": "Service Solution One",
           "summary": "Expert service delivery with comprehensive support and implementation.",
-          "features": ["Quality Assurance", "Expert Team", "Professional Standards"],
+          "features": [
+            "Quality Assurance",
+            "Expert Team",
+            "Professional Standards"
+          ],
           "imageUrl": "assets/images/service-1.jpg"
         },
         {
           "id": "service-02",
           "title": "Service Solution Two",
           "summary": "Tailored approach to meet your specific requirements and goals.",
-          "features": ["Customized Solutions", "Proven Methodology", "Client Focus"],
+          "features": [
+            "Customized Solutions",
+            "Proven Methodology",
+            "Client Focus"
+          ],
           "imageUrl": "assets/images/service-2.jpg"
         },
         {
           "id": "service-03",
           "title": "Service Solution Three",
           "summary": "High-quality delivery with attention to detail and precision.",
-          "features": ["Quality Outcomes", "Professional Expertise", "Reliable Service"],
+          "features": [
+            "Quality Outcomes",
+            "Professional Expertise",
+            "Reliable Service"
+          ],
           "imageUrl": "assets/images/service-3.jpg"
         },
         {
           "id": "service-04",
           "title": "Service Solution Four",
           "summary": "Comprehensive solutions designed for optimal performance and results.",
-          "features": ["Results-Driven", "Expert Implementation", "Ongoing Support"],
+          "features": [
+            "Results-Driven",
+            "Expert Implementation",
+            "Ongoing Support"
+          ],
           "imageUrl": "assets/images/service-4.jpg"
         },
         {
           "id": "service-05",
           "title": "Service Solution Five",
           "summary": "Professional services backed by experience and industry knowledge.",
-          "features": ["Industry Experience", "Professional Standards", "Quality Delivery"],
+          "features": [
+            "Industry Experience",
+            "Professional Standards",
+            "Quality Delivery"
+          ],
           "imageUrl": "assets/images/service-5.jpg"
         }
       ]
@@ -158,7 +238,11 @@
           "category": "Project Category",
           "status": "Completed",
           "summary": "Successfully delivered comprehensive solution with professional execution.",
-          "scope": ["Solution Component 1", "Solution Component 2", "Solution Component 3"],
+          "scope": [
+            "Solution Component 1",
+            "Solution Component 2",
+            "Solution Component 3"
+          ],
           "beforeImage": "assets/images/proj1-before.jpg",
           "afterImage": "assets/images/proj1-after.jpg"
         },
@@ -169,7 +253,11 @@
           "category": "Project Category",
           "status": "Completed",
           "summary": "Completed project demonstrating quality delivery and professional standards.",
-          "scope": ["Deliverable 1", "Deliverable 2", "Deliverable 3"],
+          "scope": [
+            "Deliverable 1",
+            "Deliverable 2",
+            "Deliverable 3"
+          ],
           "beforeImage": "assets/images/proj2-before.jpg",
           "afterImage": "assets/images/proj2-after.jpg"
         }
@@ -185,7 +273,13 @@
         "title": "Project Gallery",
         "subtitle": "Browse through our collection of completed work and professional imagery."
       },
-      "categories": ["All", "Photography", "Project Images", "Portfolio", "Professional Work"],
+      "categories": [
+        "All",
+        "Photography",
+        "Project Images",
+        "Portfolio",
+        "Professional Work"
+      ],
       "media": [
         {
           "id": "media-01",
@@ -224,9 +318,18 @@
       "mission": "To deliver high-quality solutions through transparent operations, professional expertise, and innovative approaches.",
       "story": "Founded by experienced professionals, our team bridges quality service delivery with practical, effective solutions.",
       "values": [
-        { "title": "Professional Excellence", "description": "Every project is executed to the highest professional standards." },
-        { "title": "Safety & Compliance", "description": "Strict adherence to all relevant standards, regulations, and best practices." },
-        { "title": "Transparent Communication", "description": "Clear reporting and ongoing communication at every project stage." }
+        {
+          "title": "Professional Excellence",
+          "description": "Every project is executed to the highest professional standards."
+        },
+        {
+          "title": "Safety & Compliance",
+          "description": "Strict adherence to all relevant standards, regulations, and best practices."
+        },
+        {
+          "title": "Transparent Communication",
+          "description": "Clear reporting and ongoing communication at every project stage."
+        }
       ]
     },
     "accreditations": {
@@ -277,9 +380,18 @@
         "subtitle": "Professional partnerships with leading organizations and successful clients."
       },
       "logos": [
-        { "name": "Partner Organization One", "logoUrl": "assets/images/client-1.png" },
-        { "name": "Partner Organization Two", "logoUrl": "assets/images/client-2.png" },
-        { "name": "Partner Organization Three", "logoUrl": "assets/images/client-3.png" }
+        {
+          "name": "Partner Organization One",
+          "logoUrl": "assets/images/client-1.png"
+        },
+        {
+          "name": "Partner Organization Two",
+          "logoUrl": "assets/images/client-2.png"
+        },
+        {
+          "name": "Partner Organization Three",
+          "logoUrl": "assets/images/client-3.png"
+        }
       ],
       "testimonials": [
         {
@@ -325,55 +437,6 @@
           "Site Supervisors"
         ]
       }
-    },
-    "legals": {
-      "seo": {
-        "title": "Legal Notice | Terms & Conditions",
-        "description": "Terms of service, privacy policy, and legal information."
-      },
-      "header": {
-        "eyebrow": "Legal Information",
-        "title": "Terms & Conditions",
-        "subtitle": "Please read our legal notices, terms of service, and privacy policy."
-      },
-      "termsTitle": "Terms of Service",
-      "privacyTitle": "Privacy Policy",
-      "termsSections": [
-        {
-          "heading": "Acceptance of Terms",
-          "body": "By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement."
-        },
-        {
-          "heading": "Use Licence",
-          "body": "Permission is granted to temporarily download one copy of the materials (information or software) on this website for personal, non-commercial transitory viewing only."
-        },
-        {
-          "heading": "Disclaimer",
-          "body": "The materials on this website are provided on an 'as is' basis. Business Name Limited makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties."
-        },
-        {
-          "heading": "Limitations of Liability",
-          "body": "In no event shall Business Name Limited or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit) arising out of the use or inability to use the materials on this website."
-        }
-      ],
-      "privacySections": [
-        {
-          "heading": "Information We Collect",
-          "body": "We collect information you provide directly such as when you submit contact forms, request quotes, or inquire about our services."
-        },
-        {
-          "heading": "How We Use Information",
-          "body": "We use the information we collect to provide our services, communicate with you, and improve our website and service offerings."
-        },
-        {
-          "heading": "Data Protection",
-          "body": "We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction."
-        },
-        {
-          "heading": "Third-Party Links",
-          "body": "This website may contain links to external websites. We are not responsible for the content, accuracy, or practices of these external sites."
-        }
-      ]
     }
   }
 }
