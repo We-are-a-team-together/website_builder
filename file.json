@@ -1,7 +1,7 @@
 {
   "meta": {
-    "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-27T20:00:00Z"
+    "schemaVersion": "1.1.0",
+    "lastUpdated": "2026-11-28T03:12:00Z"
   },
   "brand": {
     "name": "Unicraft Solutions",
@@ -51,7 +51,14 @@
     { "id": "about", "label": "About", "href": "about.html", "visible": true },
     { "id": "accreditations", "label": "Accreditations", "href": "accreditations.html", "visible": true },
     { "id": "clients", "label": "Past Clients", "href": "clients.html", "visible": true },
-    { "id": "contact", "label": "Contact", "href": "contact.html", "visible": true }
+    { "id": "contact", "label": "Contact", "href": "contact.html", "visible": true },
+    { "id": "legals", "label": "Legals", "href": "legals.html", "visible": true }
+  ],
+  "bottomNav": [
+    { "id": "services", "label": "Services", "href": "services.html", "visible": true },
+    { "id": "projects", "label": "Projects", "href": "projects.html", "visible": true },
+    { "id": "accreditations", "label": "Accreditations", "href": "accreditations.html", "visible": true },
+    { "id": "clients", "label": "Past Clients", "href": "clients.html", "visible": true }
   ],
   "persistentWidget": {
     "enabled": true,
@@ -70,7 +77,7 @@
         "description": "Specialist exterior envelope contractors delivering cladding, curtain walling, glazing, roofing, and drone inspections."
       },
       "hero": {
-        "videoUrl": "assets/videos/drone-hero-loop.mp4",
+        "videoUrl": "https://youtu.be/GKYf8CbTdDU",
         "posterUrl": "assets/images/drone-hero-poster.jpg",
         "overlayOpacity": "0.55",
         "eyebrow": "Specialist Building Envelope Contractors",
@@ -187,7 +194,7 @@
           "type": "video",
           "category": "Drone Footage",
           "title": "High-Rise Envelope Flyover",
-          "src": "assets/videos/drone-clip-1.mp4",
+          "src": "https://youtu.be/GKYf8CbTdDU",
           "poster": "assets/images/gallery-1.jpg"
         },
         {
@@ -320,6 +327,47 @@
           "Site Supervisors (SSSTS / SMSTS)"
         ]
       }
+    },
+    "legals": {
+      "seo": {
+        "title": "Legals | Terms & Conditions and Privacy Policy",
+        "description": "Terms and conditions of use and privacy policy."
+      },
+      "header": {
+        "eyebrow": "Legal Information",
+        "title": "Terms & Conditions and Privacy Policy",
+        "subtitle": "Important statutory notices, website terms of use, and data protection information."
+      },
+      "termsTitle": "Terms & Conditions",
+      "termsSections": [
+        {
+          "heading": "1. Scope of Website Information",
+          "body": "Information published on this website is provided for general commercial and informational purposes regarding building envelope, facade, roofing, glazing, and aerial survey services. Project specifications and quotations are subject to formal written tender documentation and site survey verification."
+        },
+        {
+          "heading": "2. Intellectual Property",
+          "body": "All site photography, aerial footage, text, layout structures, and graphics displayed on this website remain the property of their respective owners or licensed contributors and may not be reproduced or redistributed without prior written consent."
+        },
+        {
+          "heading": "3. Limitation of Liability",
+          "body": "While reasonable care is taken to keep website content accurate and current, no warranty is given as to completeness or uninterrupted availability. Nothing in these terms excludes or limits liability where it would be unlawful to do so under applicable UK law."
+        }
+      ],
+      "privacyTitle": "Privacy Policy",
+      "privacySections": [
+        {
+          "heading": "1. Information We Collect",
+          "body": "When you submit an enquiry, request a quotation, or register interest in trade or career roles, we collect only the contact details and project or role information you voluntarily provide."
+        },
+        {
+          "heading": "2. How Information Is Used",
+          "body": "Submitted details are used solely to respond to enquiries, prepare commercial proposals, coordinate site or survey discussions, or review recruitment and subcontractor applications."
+        },
+        {
+          "heading": "3. Data Retention & Your Rights",
+          "body": "Personal data is retained only for as long as necessary to fulfil the purpose for which it was collected or to satisfy legal, accounting, or compliance obligations. Under UK data protection legislation, you have rights to request access to, rectification of, or erasure of your personal data by contacting us directly."
+        }
+      ]
     }
   }
 }
