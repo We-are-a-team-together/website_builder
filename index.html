@@ -56,9 +56,59 @@
       padding: 0 24px;
     }
 
-    .landing-stage {
-      position: relative;
+    /* Fixed Top Header on Landing Page */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--top-header-height);
+      z-index: 1000;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+    }
+
+    .site-header nav {
       width: 100%;
+    }
+
+    .site-nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-weight: var(--font-weight-heading);
+      font-size: 1.08rem;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .site-logo {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Static Non-Scrolling Stage Between Top Header & Bottom Bar */
+    .landing-stage {
+      position: fixed;
+      top: var(--top-header-height);
+      left: 0;
+      right: 0;
       height: calc(100dvh - var(--top-header-height) - var(--bottom-bar-height));
       display: flex;
       flex-direction: column;
@@ -115,7 +165,7 @@
       position: relative;
       z-index: 3;
       max-width: 760px;
-      padding: 16px 0 48px;
+      padding: 16px 0 56px;
     }
 
     .hero-eyebrow {
@@ -173,12 +223,10 @@
 </head>
 <body data-page="home">
 
-  <!-- Top Fixed Header (Logo + Business Name + "Menu" button for all 8 pages) -->
   <header class="site-header">
     <nav data-component="navbar" aria-label="Primary Navigation"></nav>
   </header>
 
-  <!-- Static Single-Screen Hero Stage -->
   <main class="landing-stage" aria-label="Featured Aerial Showcase">
     <img
       id="hero-poster-img"
