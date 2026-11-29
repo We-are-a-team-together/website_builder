@@ -326,6 +326,19 @@
       border-radius: var(--radius-base);
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.15);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 768px) {
+      .lightbox {
+        padding: 12px;
+      }
+
+      .lightbox-inner {
+        max-height: 95vh;
+        border-radius: 4px;
+      }
     }
 
     .lightbox-close {
@@ -345,10 +358,18 @@
     .lightbox-stage img,
     .lightbox-stage video {
       width: 100%;
+      height: auto;
       max-height: 75vh;
       object-fit: contain;
       display: block;
       background: #000000;
+    }
+
+    @media (max-width: 768px) {
+      .lightbox-stage img,
+      .lightbox-stage video {
+        max-height: 60vh;
+      }
     }
 
     .lightbox-meta {
