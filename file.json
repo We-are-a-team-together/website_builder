@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T09:42:56.092Z"
+    "lastUpdated": "2026-11-29T10:08:03.546Z"
   },
   "brand": {
     "name": "Business Name Limited",
@@ -298,19 +298,11 @@
       ],
       "media": [
         {
-          "id": "media-01",
-          "type": "video",
-          "category": "Professional Work",
-          "title": "Project Showcase Video",
-          "src": "https://youtube.com/shorts/ePyYH4m8vxo?si=hk5Bbce_nkdHH7bx",
-          "poster": "assets/images/gallery-1.jpg"
-        },
-        {
           "id": "media-02",
-          "type": "image",
-          "category": "Project Images",
+          "type": "youtube",
+          "category": "Professional Work",
           "title": "Project Detail",
-          "src": "assets/images/gallery-2.jpg"
+          "src": "https://youtube.com/shorts/ePyYH4m8vxo?si=ZEUKpbe_Z0Dch319"
         },
         {
           "id": "media-03",
@@ -318,6 +310,13 @@
           "category": "Portfolio",
           "title": "Portfolio Item",
           "src": "assets/images/gallery-3.jpg"
+        },
+        {
+          "id": "media-1795946838400",
+          "type": "image",
+          "category": "Photography",
+          "title": "New Media Item",
+          "src": ""
         }
       ],
       "typography": {
