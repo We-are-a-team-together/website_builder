@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T09:39:30.725Z"
+    "lastUpdated": "2026-11-29T09:42:56.092Z"
   },
   "brand": {
     "name": "Business Name Limited",
@@ -302,7 +302,7 @@
           "type": "video",
           "category": "Professional Work",
           "title": "Project Showcase Video",
-          "src": "assets/videos/project-loop.mp4",
+          "src": "https://youtube.com/shorts/ePyYH4m8vxo?si=hk5Bbce_nkdHH7bx",
           "poster": "assets/images/gallery-1.jpg"
         },
         {
@@ -319,7 +319,17 @@
           "title": "Portfolio Item",
           "src": "assets/images/gallery-3.jpg"
         }
-      ]
+      ],
+      "typography": {
+        "headingSize": "2.1rem",
+        "headingColor": "#0F172A",
+        "headingAlign": "left",
+        "bodySize": "1rem",
+        "bodyColor": "#1E293B",
+        "bodyAlign": "left",
+        "backgroundColor": "#FFFFFF",
+        "accentColor": "#D97706"
+      }
     },
     "about": {
       "seo": {
