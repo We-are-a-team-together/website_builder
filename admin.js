@@ -977,11 +977,22 @@
     renderGalleryTab() {
       const galleryPage = this.draftConfig.pages?.gallery || {};
       if (!galleryPage.media) galleryPage.media = [];
+      if (!galleryPage.categories) galleryPage.categories = ['All'];
 
       this.editorMount.innerHTML = `
-        <h2>Gallery & Media</h2>
+        <h2>Gallery & Media Management</h2>
         ${this.renderPageTypographySection(galleryPage)}
         <hr />
+        
+        <h3>Filter Categories (Pill Buttons)</h3>
+        <p style="color: #666; font-size: 0.9rem; margin: 10px 0;">
+          These appear as filter buttons in the gallery. First item is always "All".
+        </p>
+        <div id="categories-list" style="margin-bottom: 20px;"></div>
+        <button type="button" class="btn btn-secondary" id="add-category-btn">+ Add Category</button>
+        
+        <hr />
+        
         <h3>Media Items (${galleryPage.media.length})</h3>
         <button type="button" class="btn btn-secondary" id="add-media-btn">+ Add Media Item</button>
         <div id="media-list" style="margin-top: 16px;"></div>
@@ -989,6 +1000,43 @@
 
       this.bindTypographyHandlers(galleryPage);
 
+      // Render categories
+      const categoriesList = document.getElementById('categories-list');
+      galleryPage.categories.forEach((cat, idx) => {
+        const isFirst = idx === 0;
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.style.padding = '12px';
+        card.innerHTML = `
+          <div class="form-row">
+            <div class="form-group" style="flex: 1;">
+              <label>Category Name</label>
+              <input type="text" class="cat-name" value="${this.esc(cat || '')}" ${isFirst ? 'disabled' : ''} />
+              ${isFirst ? '<small style="color: #999;">(Always "All" - cannot be changed)</small>' : ''}
+            </div>
+            ${!isFirst ? `<button type="button" class="btn btn-danger" style="height: 40px; align-self: flex-end; margin-top: 24px;">Remove</button>` : ''}
+          </div>
+        `;
+        categoriesList.appendChild(card);
+        
+        if (!isFirst) {
+          card.querySelector('.cat-name').addEventListener('input', (e) => {
+            galleryPage.categories[idx] = e.target.value;
+          });
+          
+          card.querySelector('.btn-danger').addEventListener('click', () => {
+            galleryPage.categories.splice(idx, 1);
+            this.renderGalleryTab();
+          });
+        }
+      });
+
+      document.getElementById('add-category-btn').addEventListener('click', () => {
+        galleryPage.categories.push('New Category');
+        this.renderGalleryTab();
+      });
+
+      // Render media items
       const mediaList = document.getElementById('media-list');
       galleryPage.media.forEach((media, idx) => {
         const card = document.createElement('div');
@@ -1005,7 +1053,9 @@
             </div>
             <div class="form-group">
               <label>Category</label>
-              <input type="text" class="media-category" value="${this.esc(media.category || '')}" />
+              <select class="media-category">
+                ${galleryPage.categories.map(c => `<option value="${this.esc(c)}" ${media.category === c ? 'selected' : ''}>${this.esc(c)}</option>`).join('')}
+              </select>
             </div>
           </div>
           <div class="form-group">
@@ -1022,6 +1072,7 @@
         mediaList.appendChild(card);
 
         const typeSelect = card.querySelector('.media-type');
+        const categorySelect = card.querySelector('.media-category');
         const ytUrlGroup = card.querySelector('.yt-url-group');
         const ytUrlInput = card.querySelector('.media-yt-url');
 
@@ -1030,7 +1081,7 @@
           ytUrlGroup.style.display = e.target.value === 'youtube' ? 'block' : 'none';
         });
 
-        card.querySelector('.media-category').addEventListener('input', (e) => { galleryPage.media[idx].category = e.target.value; });
+        categorySelect.addEventListener('change', (e) => { galleryPage.media[idx].category = e.target.value; });
         card.querySelector('.media-title').addEventListener('input', (e) => { galleryPage.media[idx].title = e.target.value; });
         
         if (ytUrlInput) {
@@ -1053,7 +1104,7 @@
         galleryPage.media.push({
           id: `media-${Date.now()}`,
           type: 'image',
-          category: '',
+          category: galleryPage.categories[1] || 'Photography',
           title: 'New Media Item',
           src: ''
         });
@@ -1327,7 +1378,8 @@
           JSON_FILE_PATH,
           base64Json,
           `Update ${JSON_FILE_PATH} via Admin Panel`,
-          this.fileSha
+          this.fileSha,
+          3
         );
 
         this.fileSha = result.content?.sha || this.fileSha;
@@ -1336,7 +1388,9 @@
       } catch (err) {
         const errMsg = err.message || 'Unknown error occurred';
         if (errMsg.includes('does not match')) {
-          this.showBanner(this.adminStatus, 'File conflict detected. Please refresh the page and try again.', 'error');
+          this.showBanner(this.adminStatus, 'File conflict: Multiple edits detected. Retrying...', 'error');
+          // Auto-retry after short delay
+          setTimeout(() => this.publishConfigToGitHub(), 2000);
         } else {
           this.showBanner(this.adminStatus, `Save failed: ${errMsg}`, 'error');
         }
@@ -1348,7 +1402,7 @@
       }
     }
 
-    async putFileToGitHub(path, base64Content, message, existingSha = null, retries = 2) {
+    async putFileToGitHub(path, base64Content, message, existingSha = null, retries = 3) {
       const body = {
         message,
         content: base64Content,
@@ -1375,15 +1429,22 @@
         // If SHA mismatch and we have retries left, fetch latest and retry
         if (errMsg.includes('does not match') && retries > 0 && existingSha) {
           try {
+            // Wait slightly to let GitHub catch up
+            await new Promise(r => setTimeout(r, 500));
+            
             const latestRes = await this.ghRequest(
               `https://api.github.com/repos/${encodeURIComponent(this.auth.owner)}/${encodeURIComponent(this.auth.repo)}/contents/${path}?ref=${encodeURIComponent(this.auth.branch)}`,
               this.auth.token
             );
             if (latestRes.ok) {
               const latestData = await latestRes.json();
-              this.fileSha = latestData.sha;
-              // Retry with new SHA
-              return this.putFileToGitHub(path, base64Content, message, this.fileSha, retries - 1);
+              const newSha = latestData.sha;
+              
+              // Only retry if SHA actually changed
+              if (newSha !== existingSha) {
+                this.fileSha = newSha;
+                return this.putFileToGitHub(path, base64Content, message, newSha, retries - 1);
+              }
             }
           } catch (_) {
             // Fall through to throw original error
