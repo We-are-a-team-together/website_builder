@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T12:05:55.933Z"
+    "lastUpdated": "2026-11-29T12:10:46.087Z"
   },
   "brand": {
     "name": "Unicraft Solutions Limited",
@@ -126,8 +126,8 @@
         "description": "Specialist exterior envelope contractors delivering cladding, curtain walling, glazing, roofing, and drone inspections."
       },
       "hero": {
-        "videoUrl": "https://youtube.com/shorts/ePyYH4m8vxo?si=aJL4b0fvMMzP4wc3",
-        "posterUrl": "https://youtube.com/shorts/SB8SysxS7zM?si=1HWfBWIp_Wre0E61",
+        "videoUrl": "https://youtube.com/shorts/SB8SysxS7zM?si=1HWfBWIp_Wre0E61",
+        "posterUrl": "",
         "overlayOpacity": "0.55",
         "eyebrow": "Professional Service Excellence",
         "headline": "Delivering Quality & Innovation",
