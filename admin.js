@@ -1310,14 +1310,18 @@
         const jsonString = JSON.stringify(this.draftConfig, null, 2);
         const base64Json = this.encodeUtf8ToBase64(jsonString);
 
+        // Always fetch the latest SHA from GitHub to handle concurrent edits
         const latestRes = await this.ghRequest(
           `https://api.github.com/repos/${encodeURIComponent(this.auth.owner)}/${encodeURIComponent(this.auth.repo)}/contents/${JSON_FILE_PATH}?ref=${encodeURIComponent(this.auth.branch)}`,
           this.auth.token
         );
-        if (latestRes.ok) {
-          const latestData = await latestRes.json();
-          this.fileSha = latestData.sha;
+        
+        if (!latestRes.ok) {
+          throw new Error('Failed to fetch current file version from GitHub. Please refresh and try again.');
         }
+        
+        const latestData = await latestRes.json();
+        this.fileSha = latestData.sha;
 
         const result = await this.putFileToGitHub(
           JSON_FILE_PATH,
@@ -1330,7 +1334,12 @@
         window.SiteCore?.clearPreviewConfig?.();
         this.showBanner(this.adminStatus, 'file.json committed to repository successfully.', 'success');
       } catch (err) {
-        this.showBanner(this.adminStatus, `Save failed: ${err.message}`, 'error');
+        const errMsg = err.message || 'Unknown error occurred';
+        if (errMsg.includes('does not match')) {
+          this.showBanner(this.adminStatus, 'File conflict detected. Please refresh the page and try again.', 'error');
+        } else {
+          this.showBanner(this.adminStatus, `Save failed: ${errMsg}`, 'error');
+        }
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -1339,7 +1348,7 @@
       }
     }
 
-    async putFileToGitHub(path, base64Content, message, existingSha = null) {
+    async putFileToGitHub(path, base64Content, message, existingSha = null, retries = 2) {
       const body = {
         message,
         content: base64Content,
@@ -1361,7 +1370,27 @@
 
       if (!res.ok) {
         const errBody = await res.json().catch(() => ({}));
-        throw new Error(errBody.message || `GitHub API error (${res.status})`);
+        const errMsg = errBody.message || `GitHub API error (${res.status})`;
+        
+        // If SHA mismatch and we have retries left, fetch latest and retry
+        if (errMsg.includes('does not match') && retries > 0 && existingSha) {
+          try {
+            const latestRes = await this.ghRequest(
+              `https://api.github.com/repos/${encodeURIComponent(this.auth.owner)}/${encodeURIComponent(this.auth.repo)}/contents/${path}?ref=${encodeURIComponent(this.auth.branch)}`,
+              this.auth.token
+            );
+            if (latestRes.ok) {
+              const latestData = await latestRes.json();
+              this.fileSha = latestData.sha;
+              // Retry with new SHA
+              return this.putFileToGitHub(path, base64Content, message, this.fileSha, retries - 1);
+            }
+          } catch (_) {
+            // Fall through to throw original error
+          }
+        }
+        
+        throw new Error(errMsg);
       }
 
       return res.json();
