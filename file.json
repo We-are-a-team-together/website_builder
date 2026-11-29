@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T09:34:10.935Z"
+    "lastUpdated": "2026-11-29T09:39:30.725Z"
   },
   "brand": {
     "name": "Business Name Limited",
@@ -156,7 +156,17 @@
         }
       ],
       "featuredServicesTitle": "Our Capabilities",
-      "featuredProjectsTitle": "Showcase of Completed Work"
+      "featuredProjectsTitle": "Showcase of Completed Work",
+      "typography": {
+        "headingSize": "2.1rem",
+        "headingColor": "#0F172A",
+        "headingAlign": "center",
+        "bodySize": "1rem",
+        "bodyColor": "#1E293B",
+        "bodyAlign": "left",
+        "backgroundColor": "#FFFFFF",
+        "accentColor": "#D97706"
+      }
     },
     "services": {
       "seo": {
