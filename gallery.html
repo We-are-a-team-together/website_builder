@@ -446,26 +446,6 @@
       width: auto;
     }
 
-    .yt-toggle {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      background: transparent;
-      border: 0;
-      cursor: pointer;
-      color: #fff;
-      font-size: 3rem;
-      z-index: 2;
-    }
-
-    .yt-toggle::after {
-      content: '\25B6';
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .yt-lightbox.is-paused .yt-toggle::after { opacity: 0.85; }
-
     .live-screen.is-new { animation: screen-in 0.8s ease; }
 
     @keyframes screen-in {
@@ -631,7 +611,7 @@
                 resolve(player);
               },
               onStateChange: (e) => {
-                if (loop && e.data === YT.PlayerState.ENDED) e.target.playVideo();
+                if (loop && (e.data === YT.PlayerState.ENDED || e.data === YT.PlayerState.PAUSED)) e.target.playVideo();
               }
             }
           });
@@ -659,20 +639,12 @@
             stage.innerHTML = `
               <div class="yt-lightbox${portrait ? ' is-portrait' : ''}" id="yt-lightbox-box">
                 <div class="yt-frame${portrait ? ' is-portrait' : ''}"><div id="yt-lightbox-player"></div></div>
-                <button type="button" class="yt-toggle" id="yt-toggle" aria-label="Play or pause"></button>
               </div>
             `;
             const box = document.getElementById('yt-lightbox-box');
-            mountYT('yt-lightbox-player', ytId, { muted: false, loop: false }).then((player) => {
+            mountYT('yt-lightbox-player', ytId, { muted: false, loop: true }).then((player) => {
               if (!document.body.contains(box)) { player.destroy(); return; }
               lightboxPlayer = player;
-              document.getElementById('yt-toggle')?.addEventListener('click', () => {
-                if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
-                else player.playVideo();
-              });
-              player.addEventListener('onStateChange', (e) => {
-                box.classList.toggle('is-paused', e.data !== YT.PlayerState.PLAYING);
-              });
             });
           } else {
             stage.innerHTML = `<p style="color: #fff; padding: 20px;">Invalid YouTube URL</p>`;
