@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T13:06:55.310Z"
+    "lastUpdated": "2026-11-29T14:19:50.426Z"
   },
   "brand": {
     "name": "Unicraft Solutions Limited",
@@ -309,6 +309,13 @@
           "category": "Professional Work",
           "title": "New Media Item",
           "src": "https://youtube.com/shorts/SB8SysxS7zM?si=ILzuPiZxPvbcwg5b"
+        },
+        {
+          "id": "media-1795961922061",
+          "type": "youtube",
+          "category": "Project Images",
+          "title": "Lovely Project",
+          "src": "https://youtu.be/ePyYH4m8vxo?si=_7ppizuOcoUhTzaL"
         }
       ],
       "typography": {
