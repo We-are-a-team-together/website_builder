@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-28T23:00:11.239Z"
+    "lastUpdated": "2026-11-29T08:41:52.583Z"
   },
   "brand": {
     "name": "Business Name Limited",
@@ -120,7 +120,7 @@
         "description": "Specialist exterior envelope contractors delivering cladding, curtain walling, glazing, roofing, and drone inspections."
       },
       "hero": {
-        "videoUrl": "assets/videos/drone-hero-loop.mp4",
+        "videoUrl": "https://youtube.com/shorts/ePyYH4m8vxo?si=aJL4b0fvMMzP4wc3",
         "posterUrl": "assets/images/drone-hero-poster.jpg",
         "overlayOpacity": "0.55",
         "eyebrow": "Professional Service Excellence",
