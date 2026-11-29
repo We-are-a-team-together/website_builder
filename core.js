@@ -74,6 +74,12 @@
         body {
           padding-top: var(--top-header-height);
           padding-bottom: var(--bottom-bar-height);
+          /* "hidden" on body makes iOS Safari lock vertical scrolling when any content is wider than the screen. */
+          overflow-x: clip;
+          overflow-wrap: anywhere;
+        }
+        img, video, table {
+          max-width: 100%;
         }
         .site-header {
           position: fixed !important;
