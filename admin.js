@@ -357,30 +357,86 @@
     }
 
     renderContactTab() {
+      const contactPage = this.draftConfig.pages?.contact || {};
+      if (!contactPage.enquiryForm) contactPage.enquiryForm = { formEndpoint: '', subjectOptions: [] };
+      if (!contactPage.careersSection) contactPage.careersSection = { enabled: true, title: '', subtitle: '', roles: [] };
+      
       const c = this.draftConfig.contact || (this.draftConfig.contact = {});
       const w = this.draftConfig.persistentWidget || (this.draftConfig.persistentWidget = {});
 
       this.editorMount.innerHTML = `
-        <h2>Contact Details & Persistent Contact Button</h2>
+        <h2>Contact Page & Contact Details</h2>
+        
+        <h3>Contact Page Styling</h3>
+        ${this.renderPageTypographySection(contactPage)}
+        <hr />
+        
+        <h3>Page Header</h3>
+        <div class="form-group">
+          <label>Eyebrow Text</label>
+          <input type="text" class="contact-eyebrow" value="${this.esc(contactPage.header?.eyebrow || '')}" />
+        </div>
+        <div class="form-group">
+          <label>Page Title</label>
+          <input type="text" class="contact-title" value="${this.esc(contactPage.header?.title || '')}" />
+        </div>
+        <div class="form-group">
+          <label>Page Subtitle</label>
+          <input type="text" class="contact-subtitle" value="${this.esc(contactPage.header?.subtitle || '')}" />
+        </div>
+        <hr />
+        
+        <h3>Contact Details & Information</h3>
         <div class="form-row">
           <div class="form-group">
-            <label for="c-email">Enquiries Email</label>
+            <label>Enquiries Email</label>
             <input type="email" id="c-email" value="${this.esc(c.email || '')}" />
           </div>
           <div class="form-group">
-            <label for="c-phone">Telephone</label>
+            <label>Telephone</label>
             <input type="text" id="c-phone" value="${this.esc(c.phone || '')}" />
           </div>
         </div>
         <div class="form-group">
-          <label for="c-address">Address</label>
+          <label>Address</label>
           <input type="text" id="c-address" value="${this.esc(c.address || '')}" />
         </div>
         <div class="form-group">
-          <label for="c-hours">Working Hours</label>
+          <label>Working Hours</label>
           <input type="text" id="c-hours" value="${this.esc(c.workingHours || '')}" />
         </div>
         <hr />
+        
+        <h3>Enquiry Form Settings</h3>
+        <div class="form-group">
+          <label>Form Submission Endpoint</label>
+          <input type="text" class="contact-form-endpoint" value="${this.esc(contactPage.enquiryForm.formEndpoint || '')}" placeholder="https://formsubmit.co/email@domain.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject Options (one per line)</label>
+          <textarea class="contact-subject-options" style="height: 100px;">${this.esc((contactPage.enquiryForm.subjectOptions || []).join('\n'))}</textarea>
+        </div>
+        <hr />
+        
+        <h3>Careers Section</h3>
+        <label class="checkbox-inline form-group">
+          <input type="checkbox" class="contact-careers-enabled" ${contactPage.careersSection.enabled !== false ? 'checked' : ''} />
+          <span>Show Careers Section</span>
+        </label>
+        <div class="form-group">
+          <label>Careers Section Title</label>
+          <input type="text" class="contact-careers-title" value="${this.esc(contactPage.careersSection.title || '')}" />
+        </div>
+        <div class="form-group">
+          <label>Careers Section Subtitle</label>
+          <input type="text" class="contact-careers-subtitle" value="${this.esc(contactPage.careersSection.subtitle || '')}" />
+        </div>
+        <div class="form-group">
+          <label>Available Roles (one per line)</label>
+          <textarea class="contact-careers-roles" style="height: 100px;">${this.esc((contactPage.careersSection.roles || []).join('\n'))}</textarea>
+        </div>
+        <hr />
+        
         <h3>Persistent Floating Contact Widget</h3>
         <label class="checkbox-inline form-group">
           <input type="checkbox" id="w-enabled" ${w.enabled !== false ? 'checked' : ''} />
@@ -388,31 +444,71 @@
         </label>
         <div class="form-row">
           <div class="form-group">
-            <label for="w-label">Button Label</label>
+            <label>Button Label</label>
             <input type="text" id="w-label" value="${this.esc(w.label || 'Get a Quote')}" />
           </div>
           <div class="form-group">
-            <label for="w-href">Target Link</label>
+            <label>Button Sublabel</label>
+            <input type="text" id="w-sublabel" value="${this.esc(w.sublabel || 'Speak to our team')}" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Target Link</label>
             <input type="text" id="w-href" value="${this.esc(w.targetHref || 'contact.html')}" />
           </div>
           <div class="form-group">
-            <label for="w-pos">Screen Position</label>
+            <label>Screen Position</label>
             <select id="w-pos">
               <option value="bottom-right" ${w.position !== 'bottom-left' ? 'selected' : ''}>Bottom Right</option>
               <option value="bottom-left" ${w.position === 'bottom-left' ? 'selected' : ''}>Bottom Left</option>
             </select>
           </div>
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Button Background Color</label>
+            <input type="color" id="w-bg-color" value="${this.esc(w.backgroundColor || '#D97706')}" />
+          </div>
+          <div class="form-group">
+            <label>Button Text Color</label>
+            <input type="color" id="w-text-color" value="${this.esc(w.textColor || '#FFFFFF')}" />
+          </div>
+        </div>
       `;
 
+      this.bindTypographyHandlers(contactPage);
+      
+      if (!contactPage.header) contactPage.header = {};
+      
+      document.querySelector('.contact-eyebrow').addEventListener('input', (e) => { contactPage.header.eyebrow = e.target.value; });
+      document.querySelector('.contact-title').addEventListener('input', (e) => { contactPage.header.title = e.target.value; });
+      document.querySelector('.contact-subtitle').addEventListener('input', (e) => { contactPage.header.subtitle = e.target.value; });
+      
       document.getElementById('c-email').addEventListener('input', (e) => { c.email = e.target.value; });
       document.getElementById('c-phone').addEventListener('input', (e) => { c.phone = e.target.value; });
       document.getElementById('c-address').addEventListener('input', (e) => { c.address = e.target.value; });
       document.getElementById('c-hours').addEventListener('input', (e) => { c.workingHours = e.target.value; });
+      
+      document.querySelector('.contact-form-endpoint').addEventListener('input', (e) => { contactPage.enquiryForm.formEndpoint = e.target.value; });
+      document.querySelector('.contact-subject-options').addEventListener('input', (e) => {
+        contactPage.enquiryForm.subjectOptions = e.target.value.split('\n').filter(s => s.trim());
+      });
+      
+      document.querySelector('.contact-careers-enabled').addEventListener('change', (e) => { contactPage.careersSection.enabled = e.target.checked; });
+      document.querySelector('.contact-careers-title').addEventListener('input', (e) => { contactPage.careersSection.title = e.target.value; });
+      document.querySelector('.contact-careers-subtitle').addEventListener('input', (e) => { contactPage.careersSection.subtitle = e.target.value; });
+      document.querySelector('.contact-careers-roles').addEventListener('input', (e) => {
+        contactPage.careersSection.roles = e.target.value.split('\n').filter(s => s.trim());
+      });
+      
       document.getElementById('w-enabled').addEventListener('change', (e) => { w.enabled = e.target.checked; });
       document.getElementById('w-label').addEventListener('input', (e) => { w.label = e.target.value; });
+      document.getElementById('w-sublabel').addEventListener('input', (e) => { w.sublabel = e.target.value; });
       document.getElementById('w-href').addEventListener('input', (e) => { w.targetHref = e.target.value; });
       document.getElementById('w-pos').addEventListener('change', (e) => { w.position = e.target.value; });
+      document.getElementById('w-bg-color').addEventListener('input', (e) => { w.backgroundColor = e.target.value; });
+      document.getElementById('w-text-color').addEventListener('input', (e) => { w.textColor = e.target.value; });
     }
 
     renderHomeTab() {
@@ -554,6 +650,15 @@
             <div class="proj-before-mount"></div>
             <div class="proj-after-mount"></div>
           </div>
+          <div class="form-group">
+            <label>Video Type</label>
+            <select class="proj-video-type">
+              <option value="none" ${(proj.videoType || 'none') === 'none' ? 'selected' : ''}>No Video</option>
+              <option value="youtube" ${proj.videoType === 'youtube' ? 'selected' : ''}>YouTube Video</option>
+              <option value="repository" ${proj.videoType === 'repository' ? 'selected' : ''}>Repository Video</option>
+            </select>
+          </div>
+          <div class="proj-video-mount"></div>
           <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove</button>
         `;
         listEl.appendChild(card);
@@ -561,6 +666,17 @@
         card.querySelector('.proj-title').addEventListener('input', (e) => { items[idx].title = e.target.value; });
         card.querySelector('.proj-loc').addEventListener('input', (e) => { items[idx].location = e.target.value; });
         card.querySelector('.proj-summary').addEventListener('input', (e) => { items[idx].summary = e.target.value; });
+        
+        const videoTypeSelect = card.querySelector('.proj-video-type');
+        const videoMount = card.querySelector('.proj-video-mount');
+
+        videoTypeSelect.addEventListener('change', (e) => {
+          items[idx].videoType = e.target.value;
+          this.renderProjectVideoInput(videoMount, items[idx], idx, items);
+        });
+
+        this.renderProjectVideoInput(videoMount, proj, idx, items);
+
         card.querySelector('.btn-danger').addEventListener('click', () => {
           items.splice(idx, 1);
           this.renderProjectsTab();
@@ -591,26 +707,77 @@
           summary: 'Project description',
           scope: [],
           beforeImage: '',
-          afterImage: ''
+          afterImage: '',
+          videoType: 'none',
+          videoUrl: ''
         });
         this.renderProjectsTab();
       });
     }
 
+    renderProjectVideoInput(mount, project, idx, items) {
+      mount.innerHTML = '';
+      
+      if (project.videoType === 'youtube') {
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.innerHTML = `
+          <label>YouTube URL or Video ID</label>
+          <input type="text" class="proj-yt-url" value="${this.esc(project.videoUrl || '')}" placeholder="e.g., https://youtube.com/watch?v=... or video-id" />
+        `;
+        mount.appendChild(div);
+        
+        div.querySelector('.proj-yt-url').addEventListener('input', (e) => {
+          items[idx].videoUrl = e.target.value;
+        });
+      } else if (project.videoType === 'repository') {
+        const div = document.createElement('div');
+        div.className = 'form-group';
+        div.innerHTML = `
+          <label>Video Path (from repository)</label>
+          <input type="text" class="proj-repo-url" value="${this.esc(project.videoUrl || '')}" placeholder="e.g., assets/videos/project-video.mp4" />
+        `;
+        mount.appendChild(div);
+        
+        div.querySelector('.proj-repo-url').addEventListener('input', (e) => {
+          items[idx].videoUrl = e.target.value;
+        });
+      }
+    }
+
     renderAccreditationsAndClientsTab() {
-      const accItems = this.draftConfig.pages?.accreditations?.items || [];
-      const clientLogos = this.draftConfig.pages?.clients?.logos || [];
+      const accPage = this.draftConfig.pages?.accreditations || {};
+      if (!accPage.items) accPage.items = [];
+      const clientsPage = this.draftConfig.pages?.clients || {};
+      if (!clientsPage.logos) clientsPage.logos = [];
 
       this.editorMount.innerHTML = `
-        <h2>Accreditations</h2>
-        <div id="acc-list"></div>
+        <h2>Accreditations & Clients Management</h2>
+        
+        <h3>Accreditations Page</h3>
+        ${this.renderPageTypographySection(accPage)}
         <hr />
-        <h2>Past Client Logos</h2>
-        <div id="client-logos-list"></div>
+        
+        <h3>Accreditation Items (${accPage.items.length})</h3>
+        <button type="button" class="btn btn-secondary" id="add-acc-btn">+ Add Accreditation</button>
+        <div id="acc-list" style="margin-top: 16px;"></div>
+        
+        <hr />
+        
+        <h3>Clients Page</h3>
+        ${this.renderPageTypographySection(clientsPage)}
+        <hr />
+        
+        <h3>Client Logos (${clientsPage.logos.length})</h3>
+        <button type="button" class="btn btn-secondary" id="add-client-btn">+ Add Client Logo</button>
+        <div id="client-logos-list" style="margin-top: 16px;"></div>
       `;
 
+      this.bindTypographyHandlers(accPage);
+      this.bindTypographyHandlers(clientsPage);
+
       const accList = document.getElementById('acc-list');
-      accItems.forEach((acc, idx) => {
+      accPage.items.forEach((acc, idx) => {
         const card = document.createElement('div');
         card.className = 'item-card';
         card.innerHTML = `
@@ -618,20 +785,48 @@
             <label>Accreditation Name</label>
             <input type="text" class="acc-name" value="${this.esc(acc.name || '')}" />
           </div>
+          <div class="form-group">
+            <label>Code/Badge Text</label>
+            <input type="text" class="acc-code" value="${this.esc(acc.code || '')}" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea class="acc-desc">${this.esc(acc.description || '')}</textarea>
+          </div>
           <div class="acc-badge-mount"></div>
+          <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove Accreditation</button>
         `;
         accList.appendChild(card);
-        card.querySelector('.acc-name').addEventListener('input', (e) => { accItems[idx].name = e.target.value; });
+        
+        card.querySelector('.acc-name').addEventListener('input', (e) => { accPage.items[idx].name = e.target.value; });
+        card.querySelector('.acc-code').addEventListener('input', (e) => { accPage.items[idx].code = e.target.value; });
+        card.querySelector('.acc-desc').addEventListener('input', (e) => { accPage.items[idx].description = e.target.value; });
+        
+        card.querySelector('.btn-danger').addEventListener('click', () => {
+          accPage.items.splice(idx, 1);
+          this.renderAccreditationsAndClientsTab();
+        });
+        
         this.mountImageUploader(
           card.querySelector('.acc-badge-mount'),
           'Upload Badge Image from Device',
           acc.badgeUrl || '',
-          (newPath) => { accItems[idx].badgeUrl = newPath; }
+          (newPath) => { accPage.items[idx].badgeUrl = newPath; }
         );
       });
 
+      document.getElementById('add-acc-btn').addEventListener('click', () => {
+        accPage.items.push({
+          name: 'New Accreditation',
+          code: 'Code',
+          description: 'Description of this accreditation',
+          badgeUrl: ''
+        });
+        this.renderAccreditationsAndClientsTab();
+      });
+
       const logosList = document.getElementById('client-logos-list');
-      clientLogos.forEach((logo, idx) => {
+      clientsPage.logos.forEach((logo, idx) => {
         const card = document.createElement('div');
         card.className = 'item-card';
         card.innerHTML = `
@@ -640,15 +835,31 @@
             <input type="text" class="cl-name" value="${this.esc(logo.name || '')}" />
           </div>
           <div class="cl-img-mount"></div>
+          <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove Client</button>
         `;
         logosList.appendChild(card);
-        card.querySelector('.cl-name').addEventListener('input', (e) => { clientLogos[idx].name = e.target.value; });
+        
+        card.querySelector('.cl-name').addEventListener('input', (e) => { clientsPage.logos[idx].name = e.target.value; });
+        
+        card.querySelector('.btn-danger').addEventListener('click', () => {
+          clientsPage.logos.splice(idx, 1);
+          this.renderAccreditationsAndClientsTab();
+        });
+        
         this.mountImageUploader(
           card.querySelector('.cl-img-mount'),
           'Upload Client Logo from Device',
           logo.logoUrl || '',
-          (newPath) => { clientLogos[idx].logoUrl = newPath; }
+          (newPath) => { clientsPage.logos[idx].logoUrl = newPath; }
         );
+      });
+
+      document.getElementById('add-client-btn').addEventListener('click', () => {
+        clientsPage.logos.push({
+          name: 'New Client',
+          logoUrl: ''
+        });
+        this.renderAccreditationsAndClientsTab();
       });
     }
 
@@ -660,13 +871,15 @@
           headingAlign: 'left',
           bodySize: '1rem',
           bodyColor: '#1E293B',
-          bodyAlign: 'left'
+          bodyAlign: 'left',
+          backgroundColor: '#FFFFFF',
+          accentColor: '#D97706'
         };
       }
 
       return `
         <div class="typography-section">
-          <h3>Typography Settings</h3>
+          <h3>Typography & Color Settings</h3>
           <div class="form-row">
             <div class="form-group">
               <label for="typo-heading-size">Heading Text Size</label>
@@ -703,6 +916,16 @@
               </select>
             </div>
           </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="typo-bg-color">Page Background Color</label>
+              <input type="color" class="typo-bg-color" value="${this.esc(page.typography.backgroundColor || '#FFFFFF')}" />
+            </div>
+            <div class="form-group">
+              <label for="typo-accent-color">Accent/Highlight Color</label>
+              <input type="color" class="typo-accent-color" value="${this.esc(page.typography.accentColor || '#D97706')}" />
+            </div>
+          </div>
         </div>
       `;
     }
@@ -714,6 +937,8 @@
       const typoBodySize = this.editorMount.querySelector('.typo-body-size');
       const typoBodyColor = this.editorMount.querySelector('.typo-body-color');
       const typoBodyAlign = this.editorMount.querySelector('.typo-body-align');
+      const typoBgColor = this.editorMount.querySelector('.typo-bg-color');
+      const typoAccentColor = this.editorMount.querySelector('.typo-accent-color');
 
       if (typoHeadingSize) typoHeadingSize.addEventListener('input', (e) => {
         if (!page.typography) page.typography = {};
@@ -738,6 +963,14 @@
       if (typoBodyAlign) typoBodyAlign.addEventListener('change', (e) => {
         if (!page.typography) page.typography = {};
         page.typography.bodyAlign = e.target.value;
+      });
+      if (typoBgColor) typoBgColor.addEventListener('input', (e) => {
+        if (!page.typography) page.typography = {};
+        page.typography.backgroundColor = e.target.value;
+      });
+      if (typoAccentColor) typoAccentColor.addEventListener('input', (e) => {
+        if (!page.typography) page.typography = {};
+        page.typography.accentColor = e.target.value;
       });
     }
 
@@ -767,6 +1000,7 @@
               <select class="media-type">
                 <option value="image" ${media.type === 'image' ? 'selected' : ''}>Image</option>
                 <option value="video" ${media.type === 'video' ? 'selected' : ''}>Video</option>
+                <option value="youtube" ${media.type === 'youtube' ? 'selected' : ''}>YouTube Video</option>
               </select>
             </div>
             <div class="form-group">
@@ -779,13 +1013,29 @@
             <input type="text" class="media-title" value="${this.esc(media.title || '')}" />
           </div>
           <div class="media-file-mount"></div>
+          <div class="form-group" style="display: ${media.type === 'youtube' ? 'block' : 'none'};" class="yt-url-group">
+            <label>YouTube URL or Video ID</label>
+            <input type="text" class="media-yt-url" value="${this.esc(media.src || '')}" placeholder="e.g., https://youtube.com/watch?v=... or video-id" />
+          </div>
           <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove</button>
         `;
         mediaList.appendChild(card);
 
-        card.querySelector('.media-type').addEventListener('change', (e) => { galleryPage.media[idx].type = e.target.value; });
+        const typeSelect = card.querySelector('.media-type');
+        const ytUrlGroup = card.querySelector('.yt-url-group');
+        const ytUrlInput = card.querySelector('.media-yt-url');
+
+        typeSelect.addEventListener('change', (e) => {
+          galleryPage.media[idx].type = e.target.value;
+          ytUrlGroup.style.display = e.target.value === 'youtube' ? 'block' : 'none';
+        });
+
         card.querySelector('.media-category').addEventListener('input', (e) => { galleryPage.media[idx].category = e.target.value; });
         card.querySelector('.media-title').addEventListener('input', (e) => { galleryPage.media[idx].title = e.target.value; });
+        
+        if (ytUrlInput) {
+          ytUrlInput.addEventListener('input', (e) => { galleryPage.media[idx].src = e.target.value; });
+        }
         card.querySelector('.btn-danger').addEventListener('click', () => {
           galleryPage.media.splice(idx, 1);
           this.renderGalleryTab();
