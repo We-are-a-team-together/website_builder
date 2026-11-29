@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T10:08:03.546Z"
+    "lastUpdated": "2026-11-29T10:17:30.482Z"
   },
   "brand": {
     "name": "Business Name Limited",
@@ -298,25 +298,11 @@
       ],
       "media": [
         {
-          "id": "media-02",
+          "id": "media-1795947429675",
           "type": "youtube",
           "category": "Professional Work",
-          "title": "Project Detail",
-          "src": "https://youtube.com/shorts/ePyYH4m8vxo?si=ZEUKpbe_Z0Dch319"
-        },
-        {
-          "id": "media-03",
-          "type": "image",
-          "category": "Portfolio",
-          "title": "Portfolio Item",
-          "src": "assets/images/gallery-3.jpg"
-        },
-        {
-          "id": "media-1795946838400",
-          "type": "image",
-          "category": "Photography",
           "title": "New Media Item",
-          "src": ""
+          "src": "https://youtube.com/shorts/SB8SysxS7zM?si=ILzuPiZxPvbcwg5b"
         }
       ],
       "typography": {
