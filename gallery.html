@@ -406,16 +406,65 @@
       container-type: size;
     }
 
-    .live-screen iframe {
+    /* Cover-fit a 16:9 player; the 1.25 scale crops YouTube's title/branding bars. */
+    .yt-frame {
       position: absolute;
       top: 50%;
       left: 50%;
       width: max(100cqw, 177.78cqh);
       height: max(100cqh, 56.25cqw);
       transform: translate(-50%, -50%) scale(1.25);
-      border: 0;
       pointer-events: none;
     }
+
+    /* Shorts are pillarboxed inside a 16:9 player, so size it so the visible 9:16 strip fills the box. */
+    .yt-frame.is-portrait {
+      width: max(316.05cqw, 177.78cqh);
+      height: max(177.78cqw, 100cqh);
+    }
+
+    .yt-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-lightbox {
+      position: relative;
+      overflow: hidden;
+      background: #000;
+      container-type: size;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 75vh;
+      margin: 0 auto;
+    }
+
+    .yt-lightbox.is-portrait {
+      aspect-ratio: 9 / 16;
+      height: 75vh;
+      width: auto;
+    }
+
+    .yt-toggle {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      color: #fff;
+      font-size: 3rem;
+      z-index: 2;
+    }
+
+    .yt-toggle::after {
+      content: '\25B6';
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .yt-lightbox.is-paused .yt-toggle::after { opacity: 0.85; }
 
     .live-screen.is-new { animation: screen-in 0.8s ease; }
 
@@ -543,6 +592,52 @@
         return url.length > 10 ? url : '';
       }
 
+      let lightboxPlayer = null;
+
+      function loadYouTubeApi() {
+        return new Promise((resolve) => {
+          if (window.YT && window.YT.Player) return resolve();
+          const prev = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(); };
+          if (!document.getElementById('yt-api-script')) {
+            const s = document.createElement('script');
+            s.id = 'yt-api-script';
+            s.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(s);
+          }
+        });
+      }
+
+      // Resolves with a started player; falls back to muted playback if the browser blocks sound.
+      function mountYT(elementId, videoId, { muted, loop }) {
+        return loadYouTubeApi().then(() => new Promise((resolve) => {
+          const vars = { autoplay: 1, controls: 0, rel: 0, modestbranding: 1, playsinline: 1, disablekb: 1, fs: 0, iv_load_policy: 3 };
+          if (loop) { vars.loop = 1; vars.playlist = videoId; }
+          const player = new YT.Player(elementId, {
+            width: '100%',
+            height: '100%',
+            videoId,
+            playerVars: vars,
+            events: {
+              onReady: (e) => {
+                if (muted) e.target.mute();
+                e.target.playVideo();
+                setTimeout(() => {
+                  if (e.target.getPlayerState && e.target.getPlayerState() !== YT.PlayerState.PLAYING) {
+                    e.target.mute();
+                    e.target.playVideo();
+                  }
+                }, 1200);
+                resolve(player);
+              },
+              onStateChange: (e) => {
+                if (loop && e.data === YT.PlayerState.ENDED) e.target.playVideo();
+              }
+            }
+          });
+        }));
+      }
+
       function openLightbox(item, core) {
         const lightbox = document.getElementById('gallery-lightbox');
         const stage = document.getElementById('lightbox-stage');
@@ -560,17 +655,25 @@
         } else if (item.type === 'youtube') {
           const ytId = extractYouTubeId(item.src || '');
           if (ytId) {
+            const portrait = /youtube\.com\/shorts\//.test(item.src || '');
             stage.innerHTML = `
-              <iframe
-                width="100%"
-                height="600"
-                src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3"
-                title="${core.escapeHtml(item.title || 'Video')}"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                referrerpolicy="strict-origin-when-cross-origin"
-                style="display: block; background: #000000; pointer-events: none;"
-              ></iframe>
+              <div class="yt-lightbox${portrait ? ' is-portrait' : ''}" id="yt-lightbox-box">
+                <div class="yt-frame${portrait ? ' is-portrait' : ''}"><div id="yt-lightbox-player"></div></div>
+                <button type="button" class="yt-toggle" id="yt-toggle" aria-label="Play or pause"></button>
+              </div>
             `;
+            const box = document.getElementById('yt-lightbox-box');
+            mountYT('yt-lightbox-player', ytId, { muted: false, loop: false }).then((player) => {
+              if (!document.body.contains(box)) { player.destroy(); return; }
+              lightboxPlayer = player;
+              document.getElementById('yt-toggle')?.addEventListener('click', () => {
+                if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+                else player.playVideo();
+              });
+              player.addEventListener('onStateChange', (e) => {
+                box.classList.toggle('is-paused', e.data !== YT.PlayerState.PLAYING);
+              });
+            });
           } else {
             stage.innerHTML = `<p style="color: #fff; padding: 20px;">Invalid YouTube URL</p>`;
           }
@@ -587,6 +690,7 @@
         const lightbox = document.getElementById('gallery-lightbox');
         const stage = document.getElementById('lightbox-stage');
         if (lightbox) lightbox.classList.remove('is-open');
+        if (lightboxPlayer) { lightboxPlayer.destroy(); lightboxPlayer = null; }
         if (stage) stage.innerHTML = '';
       }
 
@@ -668,9 +772,11 @@
         });
       }
 
-      function screenHtml(id) {
-        const src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&fs=0&iv_load_policy=3`;
-        return `<iframe src="${src}" title="Video" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      let screenSeq = 0;
+      function mountScreen(el, id) {
+        const hostId = 'live-player-' + (++screenSeq);
+        el.innerHTML = `<div class="yt-frame"><div id="${hostId}"></div></div>`;
+        mountYT(hostId, id, { muted: true, loop: true });
       }
 
       let liveStarted = false;
@@ -697,8 +803,8 @@
           const el = document.createElement('div');
           el.className = 'live-screen' + (isNew ? ' is-new' : '');
           el.dataset.id = id;
-          el.innerHTML = screenHtml(id);
           wrap.prepend(el);
+          mountScreen(el, id);
           while (ids.length > count) {
             ids.pop();
             wrap.lastElementChild?.remove();

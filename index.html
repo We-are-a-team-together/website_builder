@@ -145,14 +145,24 @@
     }
 
     /* Cover-fit a 16:9 player to any container; the 1.25 scale crops YouTube's title/branding bars. */
-    .hero-yt-iframe,
-    .hero-yt-host {
+    .hero-yt-frame {
       position: absolute;
       top: 50%;
       left: 50%;
       width: max(100cqw, 177.78cqh);
       height: max(100cqh, 56.25cqw);
       transform: translate(-50%, -50%) scale(1.25);
+    }
+
+    /* Shorts are pillarboxed inside a 16:9 player, so size it so the visible 9:16 strip fills the container. */
+    .hero-yt-frame.is-portrait {
+      width: max(316.05cqw, 177.78cqh);
+      height: max(177.78cqw, 100cqh);
+    }
+
+    .hero-yt-frame iframe {
+      width: 100%;
+      height: 100%;
       border: 0;
     }
 
@@ -259,9 +269,12 @@
         const ytContainer = document.getElementById('hero-yt-container');
 
         if (ytContainer && ytId) {
-          ytContainer.innerHTML = '<div class="hero-yt-host" id="hero-yt-player"></div>';
+          const portrait = /youtube\.com\/shorts\//.test(videoUrl) ? ' is-portrait' : '';
+          ytContainer.innerHTML = `<div class="hero-yt-frame${portrait}"><div id="hero-yt-player"></div></div>`;
           loadYouTubeApi().then(() => {
             new YT.Player('hero-yt-player', {
+              width: '100%',
+              height: '100%',
               videoId: ytId,
               playerVars: {
                 autoplay: 1, mute: 1, loop: 1, playlist: ytId, controls: 0, rel: 0,
