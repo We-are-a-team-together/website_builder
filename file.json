@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T09:42:56.092Z"
+    "lastUpdated": "2026-11-29T09:56:59.462Z"
   },
   "brand": {
     "name": "Business Name Limited",
@@ -299,10 +299,10 @@
       "media": [
         {
           "id": "media-01",
-          "type": "video",
+          "type": "youtube",
           "category": "Professional Work",
           "title": "Project Showcase Video",
-          "src": "https://youtube.com/shorts/ePyYH4m8vxo?si=hk5Bbce_nkdHH7bx",
+          "src": "https://youtube.com/shorts/ePyYH4m8vxo?si=ZEUKpbe_Z0Dch319",
           "poster": "assets/images/gallery-1.jpg"
         },
         {
