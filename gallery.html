@@ -492,6 +492,21 @@
 
       let activeCategory = 'All';
 
+      function extractYouTubeId(url) {
+        if (!url || typeof url !== 'string') return '';
+        const patterns = [
+          /(?:youtu\.be\/)([A-Za-z0-9_-]{6,})/,
+          /(?:youtube\.com\/watch\?v=|youtube\.com\/watch\?.+&v=)([A-Za-z0-9_-]{6,})/,
+          /(?:youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/,
+          /(?:youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/
+        ];
+        for (const pattern of patterns) {
+          const match = url.match(pattern);
+          if (match && match[1]) return match[1];
+        }
+        return url.length > 10 ? url : '';
+      }
+
       function openLightbox(item, core) {
         const lightbox = document.getElementById('gallery-lightbox');
         const stage = document.getElementById('lightbox-stage');
@@ -506,6 +521,23 @@
           stage.innerHTML = `
             <video src="${core.escapeHtml(item.src || '')}" poster="${core.escapeHtml(item.poster || '')}" controls autoplay playsinline></video>
           `;
+        } else if (item.type === 'youtube') {
+          const ytId = extractYouTubeId(item.src || '');
+          if (ytId) {
+            stage.innerHTML = `
+              <iframe
+                width="100%"
+                height="600"
+                src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+                title="${core.escapeHtml(item.title || 'Video')}"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"
+                style="display: block; background: #000000;"
+              ></iframe>
+            `;
+          } else {
+            stage.innerHTML = `<p style="color: #fff; padding: 20px;">Invalid YouTube URL</p>`;
+          }
         } else {
           stage.innerHTML = `
             <img src="${core.escapeHtml(item.src || '')}" alt="${core.escapeHtml(item.title || '')}" />
@@ -558,15 +590,25 @@
 
         mediaGrid.innerHTML = filtered.map((item, idx) => {
           const isVideo = item.type === 'video';
-          const thumbHtml = isVideo
-            ? `<video class="media-thumb" src="${core.escapeHtml(item.src || '')}" poster="${core.escapeHtml(item.poster || '')}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
-            : `<img class="media-thumb" src="${core.escapeHtml(item.src || '')}" alt="${core.escapeHtml(item.title || '')}" onerror="this.style.display='none'" />`;
+          const isYoutube = item.type === 'youtube';
+          let thumbHtml;
+
+          if (isYoutube) {
+            const ytId = extractYouTubeId(item.src || '');
+            thumbHtml = ytId
+              ? `<img class="media-thumb" src="https://img.youtube.com/vi/${encodeURIComponent(ytId)}/mqdefault.jpg" alt="${core.escapeHtml(item.title || '')}" />`
+              : `<div class="media-thumb" style="background: #000; display: flex; align-items: center; justify-content: center; color: #fff;">Invalid URL</div>`;
+          } else if (isVideo) {
+            thumbHtml = `<video class="media-thumb" src="${core.escapeHtml(item.src || '')}" poster="${core.escapeHtml(item.poster || '')}" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`;
+          } else {
+            thumbHtml = `<img class="media-thumb" src="${core.escapeHtml(item.src || '')}" alt="${core.escapeHtml(item.title || '')}" onerror="this.style.display='none'" />`;
+          }
 
           return `
             <article class="media-card" data-media-index="${idx}" tabindex="0" role="button" aria-label="Open ${core.escapeHtml(item.title || 'media')}">
               <div class="media-thumb-wrap">
                 ${thumbHtml}
-                <span class="media-badge">${isVideo ? 'Drone Video' : 'Photo'}</span>
+                <span class="media-badge">${isYoutube ? 'YouTube Video' : isVideo ? 'Drone Video' : 'Photo'}</span>
               </div>
               <div class="media-caption">
                 <div class="media-cat">${core.escapeHtml(item.category || '')}</div>
