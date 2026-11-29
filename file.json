@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T12:05:55.933Z"
+    "lastUpdated": "2026-11-29T12:13:59.895Z"
   },
   "brand": {
     "name": "Unicraft Solutions Limited",
@@ -126,8 +126,8 @@
         "description": "Specialist exterior envelope contractors delivering cladding, curtain walling, glazing, roofing, and drone inspections."
       },
       "hero": {
-        "videoUrl": "https://youtube.com/shorts/ePyYH4m8vxo?si=aJL4b0fvMMzP4wc3",
-        "posterUrl": "https://youtube.com/shorts/SB8SysxS7zM?si=1HWfBWIp_Wre0E61",
+        "videoUrl": "https://youtube.com/shorts/SB8SysxS7zM?si=1HWfBWIp_Wre0E61",
+        "posterUrl": "",
         "overlayOpacity": "0.55",
         "eyebrow": "Professional Service Excellence",
         "headline": "Delivering Quality & Innovation",
@@ -333,7 +333,7 @@
         "subtitle": "Dedicated to delivering quality service with accountability and transparency."
       },
       "mission": "To deliver high-quality solutions through transparent operations, professional expertise, and innovative approaches.",
-      "story": "Founded by experienced professionals, our team bridges quality service delivery with practical, effective solutions.",
+      "story": "Unicraft Solutions Ltd. delivers reliable, high-quality façade and construction services across London and the UK. We work closely with every client to understand their needs, anticipate challenges, and provide practical, timely solutions - staying true to our \"no problems, only solutions\" approach. As your portfolio states, iwe strive to deliver the best quality service and workmanship and do not compromise with thisi and that commitment guides every project we undertake.\nWith expertise in curtain walling, unitised systems, cladding, SFS, steel frames, and full project management, we support developments of all sizes with precision, transparency, and a strong client-first mindset. When you partner with Unicraft Solutions, you gain a team dedicated to making your project run smoothly from start to finish.",
       "values": [
         {
           "title": "Professional Excellence",
@@ -347,7 +347,17 @@
           "title": "Transparent Communication",
           "description": "Clear reporting and ongoing communication at every project stage."
         }
-      ]
+      ],
+      "typography": {
+        "headingSize": "2.1rem",
+        "headingColor": "#0F172A",
+        "headingAlign": "center",
+        "bodySize": "1rem",
+        "bodyColor": "#1E293B",
+        "bodyAlign": "center",
+        "backgroundColor": "#FFFFFF",
+        "accentColor": "#D97706"
+      }
     },
     "accreditations": {
       "seo": {
