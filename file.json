@@ -289,6 +289,12 @@
         "title": "Project Gallery",
         "subtitle": "Browse through our collection of completed work and professional imagery."
       },
+      "liveFeed": {
+        "channelId": "UCQi9rvPsXb63BP2Pneg4ziw",
+        "apiKey": "AIzaSyA80bcfYFVtP1zHBVLBqhdExmStt06MRxI",
+        "screens": 4,
+        "pollSeconds": 60
+      },
       "categories": [
         "All",
         "Photography",

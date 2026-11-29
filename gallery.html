@@ -676,11 +676,19 @@
       let liveStarted = false;
       function startLiveScreens(core) {
         if (liveStarted) return;
-        const base = String(core.get('pages.gallery.liveFeed.serverUrl', '') || '').replace(/\/$/, '');
+        const apiKey = String(core.get('pages.gallery.liveFeed.apiKey', '') || '').trim();
+        const channelId = String(core.get('pages.gallery.liveFeed.channelId', '') || '').trim();
         const count = Math.max(1, Number(core.get('pages.gallery.liveFeed.screens', 4)) || 4);
+        const pollMs = Math.max(30, Number(core.get('pages.gallery.liveFeed.pollSeconds', 60)) || 60) * 1000;
         const wrap = document.getElementById('live-screens');
-        if (!base || !wrap) return;
+        if (!apiKey || !/^UC[\w-]{22}$/.test(channelId) || !wrap) return;
         liveStarted = true;
+
+        // A channel's uploads playlist ID is its channel ID with the "UC" prefix replaced by "UU".
+        const playlistId = 'UU' + channelId.slice(2);
+        const endpoint = 'https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults='
+          + count + '&playlistId=' + encodeURIComponent(playlistId) + '&key=' + encodeURIComponent(apiKey);
+        let firstLoad = true;
 
         const ids = [];
         function addScreen(id, isNew) {
@@ -697,15 +705,20 @@
           }
         }
 
-        fetch(base + '/videos')
-          .then(r => r.json())
-          .then(list => list.slice(0, count).reverse().forEach(v => addScreen(v.id, false)))
-          .catch(() => {});
+        function poll() {
+          if (document.hidden) return;
+          fetch(endpoint)
+            .then(r => r.json())
+            .then(data => {
+              const list = (data.items || []).map(i => i.contentDetails.videoId).reverse();
+              list.forEach(id => addScreen(id, !firstLoad));
+              firstLoad = false;
+            })
+            .catch(() => {});
+        }
 
-        const es = new EventSource(base + '/events');
-        es.onmessage = (e) => {
-          try { addScreen(JSON.parse(e.data).id, true); } catch (_) {}
-        };
+        poll();
+        setInterval(poll, pollMs);
       }
 
       document.getElementById('lightbox-close-btn')?.addEventListener('click', closeLightbox);
