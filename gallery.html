@@ -389,6 +389,41 @@
       font-size: 1.15rem;
     }
 
+    /* Live screens */
+    .live-screens {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .live-screen {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #000;
+      border-radius: 8px;
+      container-type: size;
+    }
+
+    .live-screen iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100cqw, 177.78cqh);
+      height: max(100cqh, 56.25cqw);
+      transform: translate(-50%, -50%) scale(1.25);
+      border: 0;
+      pointer-events: none;
+    }
+
+    .live-screen.is-new { animation: screen-in 0.8s ease; }
+
+    @keyframes screen-in {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     /* Footer */
     .site-footer {
       background-color: var(--color-primary);
@@ -464,6 +499,7 @@
     <!-- Gallery Grid -->
     <section class="gallery-section" aria-label="Site Photography and Drone Footage">
       <div class="container">
+        <div class="live-screens" id="live-screens" aria-label="Latest videos"></div>
         <div class="filter-bar" id="gallery-filter-bar" role="group" aria-label="Filter media by category"></div>
         <div class="media-grid" id="gallery-media-grid"></div>
       </div>
@@ -528,11 +564,11 @@
               <iframe
                 width="100%"
                 height="600"
-                src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
+                src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3"
                 title="${core.escapeHtml(item.title || 'Video')}"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 referrerpolicy="strict-origin-when-cross-origin"
-                style="display: block; background: #000000;"
+                style="display: block; background: #000000; pointer-events: none;"
               ></iframe>
             `;
           } else {
@@ -608,7 +644,7 @@
             <article class="media-card" data-media-index="${idx}" tabindex="0" role="button" aria-label="Open ${core.escapeHtml(item.title || 'media')}">
               <div class="media-thumb-wrap">
                 ${thumbHtml}
-                <span class="media-badge">${isYoutube ? 'YouTube Video' : isVideo ? 'Drone Video' : 'Photo'}</span>
+                <span class="media-badge">${isYoutube ? 'Video' : isVideo ? 'Drone Video' : 'Photo'}</span>
               </div>
               <div class="media-caption">
                 <div class="media-cat">${core.escapeHtml(item.category || '')}</div>
@@ -632,6 +668,46 @@
         });
       }
 
+      function screenHtml(id) {
+        const src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&rel=0&modestbranding=1&playsinline=1&disablekb=1&fs=0&iv_load_policy=3`;
+        return `<iframe src="${src}" title="Video" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+      }
+
+      let liveStarted = false;
+      function startLiveScreens(core) {
+        if (liveStarted) return;
+        const base = String(core.get('pages.gallery.liveFeed.serverUrl', '') || '').replace(/\/$/, '');
+        const count = Math.max(1, Number(core.get('pages.gallery.liveFeed.screens', 4)) || 4);
+        const wrap = document.getElementById('live-screens');
+        if (!base || !wrap) return;
+        liveStarted = true;
+
+        const ids = [];
+        function addScreen(id, isNew) {
+          if (ids.includes(id)) return;
+          ids.unshift(id);
+          const el = document.createElement('div');
+          el.className = 'live-screen' + (isNew ? ' is-new' : '');
+          el.dataset.id = id;
+          el.innerHTML = screenHtml(id);
+          wrap.prepend(el);
+          while (ids.length > count) {
+            ids.pop();
+            wrap.lastElementChild?.remove();
+          }
+        }
+
+        fetch(base + '/videos')
+          .then(r => r.json())
+          .then(list => list.slice(0, count).reverse().forEach(v => addScreen(v.id, false)))
+          .catch(() => {});
+
+        const es = new EventSource(base + '/events');
+        es.onmessage = (e) => {
+          try { addScreen(JSON.parse(e.data).id, true); } catch (_) {}
+        };
+      }
+
       document.getElementById('lightbox-close-btn')?.addEventListener('click', closeLightbox);
       document.getElementById('gallery-lightbox')?.addEventListener('click', (e) => {
         if (e.target.id === 'gallery-lightbox') closeLightbox();
@@ -640,11 +716,16 @@
         if (e.key === 'Escape') closeLightbox();
       });
 
+      function init(config, core) {
+        renderGallery(config, core);
+        startLiveScreens(core);
+      }
+
       if (window.SiteCore) {
-        window.SiteCore.onReady(renderGallery);
+        window.SiteCore.onReady(init);
       } else {
         window.addEventListener('sitecore:ready', (e) => {
-          renderGallery(e.detail?.config, window.SiteCore);
+          init(e.detail?.config, window.SiteCore);
         });
       }
     })();
