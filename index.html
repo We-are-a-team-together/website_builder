@@ -141,18 +141,25 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 177.78vh;
-      height: 100vh;
+      width: 100vw;
+      height: 56.25vw;
       min-width: 100%;
       min-height: 100%;
       transform: translate(-50%, -50%);
       border: 0;
     }
 
+    @media (max-width: 1024px) {
+      .hero-yt-iframe {
+        width: 177.78vh;
+        height: 100vh;
+      }
+    }
+
     @media (max-width: 768px) {
       .hero-yt-iframe {
-        width: 320vw;
-        height: 180vw;
+        width: 100vw;
+        height: 56.25vw;
       }
     }
 
