@@ -210,7 +210,10 @@
         { id: 'home', label: 'Home & Hero' },
         { id: 'services', label: 'Services' },
         { id: 'projects', label: 'Projects' },
+        { id: 'gallery', label: 'Gallery' },
+        { id: 'about', label: 'About' },
         { id: 'accreditations', label: 'Accreditations & Clients' },
+        { id: 'legals', label: 'Legal Notice' },
         { id: 'raw', label: 'JSON Source' }
       ];
 
@@ -240,7 +243,10 @@
         case 'home': this.renderHomeTab(); break;
         case 'services': this.renderServicesTab(); break;
         case 'projects': this.renderProjectsTab(); break;
+        case 'gallery': this.renderGalleryTab(); break;
+        case 'about': this.renderAboutTab(); break;
         case 'accreditations': this.renderAccreditationsAndClientsTab(); break;
+        case 'legals': this.renderLegalsTab(); break;
         case 'raw': this.renderRawJsonTab(); break;
       }
     }
@@ -336,6 +342,9 @@
             <input type="text" id="t-radius" value="${this.esc(t.borderRadius || '6px')}" />
           </div>
         </div>
+        <hr />
+        <h3>Per-Page Typography Settings</h3>
+        <p style="color: var(--muted); font-size: 0.9rem;">Customize text size, color, and alignment for each page individually in the page editor tabs.</p>
       `;
 
       document.getElementById('t-primary').addEventListener('input', (e) => { t.primaryColor = e.target.value; });
@@ -407,9 +416,13 @@
     }
 
     renderHomeTab() {
-      const hero = this.draftConfig.pages?.home?.hero || {};
+      const homePage = this.draftConfig.pages?.home || {};
+      const hero = homePage.hero || {};
+
       this.editorMount.innerHTML = `
         <h2>Home Page & Drone Hero</h2>
+        ${this.renderPageTypographySection(homePage)}
+        <hr />
         <div class="form-group">
           <label for="h-eyebrow">Eyebrow Text</label>
           <input type="text" id="h-eyebrow" value="${this.esc(hero.eyebrow || '')}" />
@@ -429,6 +442,7 @@
         <div id="hero-poster-mount"></div>
       `;
 
+      this.bindTypographyHandlers(homePage);
       document.getElementById('h-eyebrow').addEventListener('input', (e) => { hero.eyebrow = e.target.value; });
       document.getElementById('h-headline').addEventListener('input', (e) => { hero.headline = e.target.value; });
       document.getElementById('h-sub').addEventListener('input', (e) => { hero.subheadline = e.target.value; });
@@ -443,8 +457,19 @@
     }
 
     renderServicesTab() {
-      const items = this.draftConfig.pages?.services?.items || [];
-      this.editorMount.innerHTML = `<h2>Services (${items.length})</h2><div id="services-list"></div>`;
+      const servicesPage = this.draftConfig.pages?.services || {};
+      const items = servicesPage.items || [];
+
+      this.editorMount.innerHTML = `
+        <h2>Services Page</h2>
+        ${this.renderPageTypographySection(servicesPage)}
+        <hr />
+        <h3>Service Items (${items.length})</h3>
+        <button type="button" class="btn btn-secondary" id="add-service-btn">+ Add Service</button>
+        <div id="services-list" style="margin-top: 16px;"></div>
+      `;
+
+      this.bindTypographyHandlers(servicesPage);
       const listEl = document.getElementById('services-list');
 
       items.forEach((srv, idx) => {
@@ -460,11 +485,16 @@
             <textarea class="srv-summary">${this.esc(srv.summary || '')}</textarea>
           </div>
           <div class="srv-img-mount"></div>
+          <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove</button>
         `;
         listEl.appendChild(card);
 
         card.querySelector('.srv-title').addEventListener('input', (e) => { items[idx].title = e.target.value; });
         card.querySelector('.srv-summary').addEventListener('input', (e) => { items[idx].summary = e.target.value; });
+        card.querySelector('.btn-danger').addEventListener('click', () => {
+          items.splice(idx, 1);
+          this.renderServicesTab();
+        });
 
         this.mountImageUploader(
           card.querySelector('.srv-img-mount'),
@@ -473,11 +503,33 @@
           (newPath) => { items[idx].imageUrl = newPath; }
         );
       });
+
+      document.getElementById('add-service-btn').addEventListener('click', () => {
+        items.push({
+          id: `service-${Date.now()}`,
+          title: 'New Service',
+          summary: 'Service description',
+          features: [],
+          imageUrl: ''
+        });
+        this.renderServicesTab();
+      });
     }
 
     renderProjectsTab() {
-      const items = this.draftConfig.pages?.projects?.items || [];
-      this.editorMount.innerHTML = `<h2>Projects (${items.length})</h2><div id="projects-list"></div>`;
+      const projectsPage = this.draftConfig.pages?.projects || {};
+      const items = projectsPage.items || [];
+
+      this.editorMount.innerHTML = `
+        <h2>Projects Page</h2>
+        ${this.renderPageTypographySection(projectsPage)}
+        <hr />
+        <h3>Project Items (${items.length})</h3>
+        <button type="button" class="btn btn-secondary" id="add-project-btn">+ Add Project</button>
+        <div id="projects-list" style="margin-top: 16px;"></div>
+      `;
+
+      this.bindTypographyHandlers(projectsPage);
       const listEl = document.getElementById('projects-list');
 
       items.forEach((proj, idx) => {
@@ -502,12 +554,17 @@
             <div class="proj-before-mount"></div>
             <div class="proj-after-mount"></div>
           </div>
+          <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove</button>
         `;
         listEl.appendChild(card);
 
         card.querySelector('.proj-title').addEventListener('input', (e) => { items[idx].title = e.target.value; });
         card.querySelector('.proj-loc').addEventListener('input', (e) => { items[idx].location = e.target.value; });
         card.querySelector('.proj-summary').addEventListener('input', (e) => { items[idx].summary = e.target.value; });
+        card.querySelector('.btn-danger').addEventListener('click', () => {
+          items.splice(idx, 1);
+          this.renderProjectsTab();
+        });
 
         this.mountImageUploader(
           card.querySelector('.proj-before-mount'),
@@ -522,6 +579,21 @@
           proj.afterImage || '',
           (newPath) => { items[idx].afterImage = newPath; }
         );
+      });
+
+      document.getElementById('add-project-btn').addEventListener('click', () => {
+        items.push({
+          id: `proj-${Date.now()}`,
+          title: 'New Project',
+          location: 'Location',
+          category: 'Category',
+          status: 'Completed',
+          summary: 'Project description',
+          scope: [],
+          beforeImage: '',
+          afterImage: ''
+        });
+        this.renderProjectsTab();
       });
     }
 
@@ -577,6 +649,313 @@
           logo.logoUrl || '',
           (newPath) => { clientLogos[idx].logoUrl = newPath; }
         );
+      });
+    }
+
+    renderPageTypographySection(page) {
+      if (!page.typography) {
+        page.typography = {
+          headingSize: '2.1rem',
+          headingColor: '#0F172A',
+          headingAlign: 'left',
+          bodySize: '1rem',
+          bodyColor: '#1E293B',
+          bodyAlign: 'left'
+        };
+      }
+
+      return `
+        <div class="typography-section">
+          <h3>Typography Settings</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="typo-heading-size">Heading Text Size</label>
+              <input type="text" class="typo-heading-size" value="${this.esc(page.typography.headingSize || '2.1rem')}" placeholder="e.g., 2.1rem" />
+            </div>
+            <div class="form-group">
+              <label for="typo-heading-color">Heading Text Color</label>
+              <input type="color" class="typo-heading-color" value="${this.esc(page.typography.headingColor || '#0F172A')}" />
+            </div>
+            <div class="form-group">
+              <label for="typo-heading-align">Heading Alignment</label>
+              <select class="typo-heading-align">
+                <option value="left" ${page.typography.headingAlign === 'left' ? 'selected' : ''}>Left</option>
+                <option value="center" ${page.typography.headingAlign === 'center' ? 'selected' : ''}>Center</option>
+                <option value="right" ${page.typography.headingAlign === 'right' ? 'selected' : ''}>Right</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="typo-body-size">Body Text Size</label>
+              <input type="text" class="typo-body-size" value="${this.esc(page.typography.bodySize || '1rem')}" placeholder="e.g., 1rem" />
+            </div>
+            <div class="form-group">
+              <label for="typo-body-color">Body Text Color</label>
+              <input type="color" class="typo-body-color" value="${this.esc(page.typography.bodyColor || '#1E293B')}" />
+            </div>
+            <div class="form-group">
+              <label for="typo-body-align">Body Alignment</label>
+              <select class="typo-body-align">
+                <option value="left" ${page.typography.bodyAlign === 'left' ? 'selected' : ''}>Left</option>
+                <option value="center" ${page.typography.bodyAlign === 'center' ? 'selected' : ''}>Center</option>
+                <option value="right" ${page.typography.bodyAlign === 'right' ? 'selected' : ''}>Right</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    bindTypographyHandlers(page) {
+      const typoHeadingSize = this.editorMount.querySelector('.typo-heading-size');
+      const typoHeadingColor = this.editorMount.querySelector('.typo-heading-color');
+      const typoHeadingAlign = this.editorMount.querySelector('.typo-heading-align');
+      const typoBodySize = this.editorMount.querySelector('.typo-body-size');
+      const typoBodyColor = this.editorMount.querySelector('.typo-body-color');
+      const typoBodyAlign = this.editorMount.querySelector('.typo-body-align');
+
+      if (typoHeadingSize) typoHeadingSize.addEventListener('input', (e) => {
+        if (!page.typography) page.typography = {};
+        page.typography.headingSize = e.target.value;
+      });
+      if (typoHeadingColor) typoHeadingColor.addEventListener('input', (e) => {
+        if (!page.typography) page.typography = {};
+        page.typography.headingColor = e.target.value;
+      });
+      if (typoHeadingAlign) typoHeadingAlign.addEventListener('change', (e) => {
+        if (!page.typography) page.typography = {};
+        page.typography.headingAlign = e.target.value;
+      });
+      if (typoBodySize) typoBodySize.addEventListener('input', (e) => {
+        if (!page.typography) page.typography = {};
+        page.typography.bodySize = e.target.value;
+      });
+      if (typoBodyColor) typoBodyColor.addEventListener('input', (e) => {
+        if (!page.typography) page.typography = {};
+        page.typography.bodyColor = e.target.value;
+      });
+      if (typoBodyAlign) typoBodyAlign.addEventListener('change', (e) => {
+        if (!page.typography) page.typography = {};
+        page.typography.bodyAlign = e.target.value;
+      });
+    }
+
+    renderGalleryTab() {
+      const galleryPage = this.draftConfig.pages?.gallery || {};
+      if (!galleryPage.media) galleryPage.media = [];
+
+      this.editorMount.innerHTML = `
+        <h2>Gallery & Media</h2>
+        ${this.renderPageTypographySection(galleryPage)}
+        <hr />
+        <h3>Media Items (${galleryPage.media.length})</h3>
+        <button type="button" class="btn btn-secondary" id="add-media-btn">+ Add Media Item</button>
+        <div id="media-list" style="margin-top: 16px;"></div>
+      `;
+
+      this.bindTypographyHandlers(galleryPage);
+
+      const mediaList = document.getElementById('media-list');
+      galleryPage.media.forEach((media, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="form-row">
+            <div class="form-group">
+              <label>Media Type</label>
+              <select class="media-type">
+                <option value="image" ${media.type === 'image' ? 'selected' : ''}>Image</option>
+                <option value="video" ${media.type === 'video' ? 'selected' : ''}>Video</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <input type="text" class="media-category" value="${this.esc(media.category || '')}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" class="media-title" value="${this.esc(media.title || '')}" />
+          </div>
+          <div class="media-file-mount"></div>
+          <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove</button>
+        `;
+        mediaList.appendChild(card);
+
+        card.querySelector('.media-type').addEventListener('change', (e) => { galleryPage.media[idx].type = e.target.value; });
+        card.querySelector('.media-category').addEventListener('input', (e) => { galleryPage.media[idx].category = e.target.value; });
+        card.querySelector('.media-title').addEventListener('input', (e) => { galleryPage.media[idx].title = e.target.value; });
+        card.querySelector('.btn-danger').addEventListener('click', () => {
+          galleryPage.media.splice(idx, 1);
+          this.renderGalleryTab();
+        });
+
+        this.mountImageUploader(
+          card.querySelector('.media-file-mount'),
+          'Upload Media File from Device',
+          media.src || '',
+          (newPath) => { galleryPage.media[idx].src = newPath; }
+        );
+      });
+
+      document.getElementById('add-media-btn').addEventListener('click', () => {
+        galleryPage.media.push({
+          id: `media-${Date.now()}`,
+          type: 'image',
+          category: '',
+          title: 'New Media Item',
+          src: ''
+        });
+        this.renderGalleryTab();
+      });
+    }
+
+    renderAboutTab() {
+      const aboutPage = this.draftConfig.pages?.about || {};
+      if (!aboutPage.values) aboutPage.values = [];
+
+      this.editorMount.innerHTML = `
+        <h2>About Page</h2>
+        ${this.renderPageTypographySection(aboutPage)}
+        <hr />
+        <div class="form-group">
+          <label>Mission Statement</label>
+          <textarea class="about-mission">${this.esc(aboutPage.mission || '')}</textarea>
+        </div>
+        <div class="form-group">
+          <label>Story</label>
+          <textarea class="about-story">${this.esc(aboutPage.story || '')}</textarea>
+        </div>
+        <hr />
+        <h3>Values (${aboutPage.values.length})</h3>
+        <button type="button" class="btn btn-secondary" id="add-value-btn">+ Add Value</button>
+        <div id="values-list" style="margin-top: 16px;"></div>
+      `;
+
+      this.bindTypographyHandlers(aboutPage);
+
+      document.querySelector('.about-mission').addEventListener('input', (e) => { aboutPage.mission = e.target.value; });
+      document.querySelector('.about-story').addEventListener('input', (e) => { aboutPage.story = e.target.value; });
+
+      const valuesList = document.getElementById('values-list');
+      aboutPage.values.forEach((val, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="form-group">
+            <label>Value Title</label>
+            <input type="text" class="value-title" value="${this.esc(val.title || '')}" />
+          </div>
+          <div class="form-group">
+            <label>Value Description</label>
+            <textarea class="value-desc">${this.esc(val.description || '')}</textarea>
+          </div>
+          <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove</button>
+        `;
+        valuesList.appendChild(card);
+
+        card.querySelector('.value-title').addEventListener('input', (e) => { aboutPage.values[idx].title = e.target.value; });
+        card.querySelector('.value-desc').addEventListener('input', (e) => { aboutPage.values[idx].description = e.target.value; });
+        card.querySelector('.btn-danger').addEventListener('click', () => {
+          aboutPage.values.splice(idx, 1);
+          this.renderAboutTab();
+        });
+      });
+
+      document.getElementById('add-value-btn').addEventListener('click', () => {
+        aboutPage.values.push({
+          title: 'New Value',
+          description: 'Value description'
+        });
+        this.renderAboutTab();
+      });
+    }
+
+    renderLegalsTab() {
+      const legalsPage = this.draftConfig.pages?.legals || {};
+      if (!legalsPage.termsSections) legalsPage.termsSections = [];
+      if (!legalsPage.privacySections) legalsPage.privacySections = [];
+
+      this.editorMount.innerHTML = `
+        <h2>Legal Notice Page</h2>
+        ${this.renderPageTypographySection(legalsPage)}
+        <hr />
+        <h3>Terms of Service (${legalsPage.termsSections.length} sections)</h3>
+        <button type="button" class="btn btn-secondary" id="add-terms-btn">+ Add Terms Section</button>
+        <div id="terms-list" style="margin-top: 16px;"></div>
+        <hr />
+        <h3>Privacy Policy (${legalsPage.privacySections.length} sections)</h3>
+        <button type="button" class="btn btn-secondary" id="add-privacy-btn">+ Add Privacy Section</button>
+        <div id="privacy-list" style="margin-top: 16px;"></div>
+      `;
+
+      this.bindTypographyHandlers(legalsPage);
+
+      const termsList = document.getElementById('terms-list');
+      legalsPage.termsSections.forEach((sec, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="form-group">
+            <label>Section Heading</label>
+            <input type="text" class="terms-heading" value="${this.esc(sec.heading || '')}" />
+          </div>
+          <div class="form-group">
+            <label>Section Body</label>
+            <textarea class="terms-body">${this.esc(sec.body || '')}</textarea>
+          </div>
+          <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove</button>
+        `;
+        termsList.appendChild(card);
+
+        card.querySelector('.terms-heading').addEventListener('input', (e) => { legalsPage.termsSections[idx].heading = e.target.value; });
+        card.querySelector('.terms-body').addEventListener('input', (e) => { legalsPage.termsSections[idx].body = e.target.value; });
+        card.querySelector('.btn-danger').addEventListener('click', () => {
+          legalsPage.termsSections.splice(idx, 1);
+          this.renderLegalsTab();
+        });
+      });
+
+      document.getElementById('add-terms-btn').addEventListener('click', () => {
+        legalsPage.termsSections.push({
+          heading: 'New Section',
+          body: 'Section content'
+        });
+        this.renderLegalsTab();
+      });
+
+      const privacyList = document.getElementById('privacy-list');
+      legalsPage.privacySections.forEach((sec, idx) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="form-group">
+            <label>Section Heading</label>
+            <input type="text" class="privacy-heading" value="${this.esc(sec.heading || '')}" />
+          </div>
+          <div class="form-group">
+            <label>Section Body</label>
+            <textarea class="privacy-body">${this.esc(sec.body || '')}</textarea>
+          </div>
+          <button type="button" class="btn btn-danger" style="width: 100%; margin-top: 10px;">Remove</button>
+        `;
+        privacyList.appendChild(card);
+
+        card.querySelector('.privacy-heading').addEventListener('input', (e) => { legalsPage.privacySections[idx].heading = e.target.value; });
+        card.querySelector('.privacy-body').addEventListener('input', (e) => { legalsPage.privacySections[idx].body = e.target.value; });
+        card.querySelector('.btn-danger').addEventListener('click', () => {
+          legalsPage.privacySections.splice(idx, 1);
+          this.renderLegalsTab();
+        });
+      });
+
+      document.getElementById('add-privacy-btn').addEventListener('click', () => {
+        legalsPage.privacySections.push({
+          heading: 'New Privacy Section',
+          body: 'Privacy policy content'
+        });
+        this.renderLegalsTab();
       });
     }
 

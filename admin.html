@@ -192,6 +192,12 @@
       resize: vertical;
     }
 
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
     .upload-box {
       border: 1px dashed var(--border);
       background: var(--surface-muted);
@@ -239,6 +245,17 @@
       border-color: var(--border);
     }
 
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+      color: #7f1d1d;
+    }
+
     .status-banner {
       padding: 12px 16px;
       border-radius: 6px;
@@ -258,6 +275,20 @@
       padding: 16px;
       margin-bottom: 16px;
       background: var(--surface-muted);
+    }
+
+    .typography-section {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .typography-section h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      color: var(--text);
     }
 
     .checkbox-inline {
