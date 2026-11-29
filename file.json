@@ -1,17 +1,17 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T10:17:30.482Z"
+    "lastUpdated": "2026-11-29T10:22:29.582Z"
   },
   "brand": {
-    "name": "Business Name Limited",
+    "name": "Unicraft Solutions Limited",
     "shortName": "Business",
     "tagline": "Professional Services & Solutions",
-    "logoUrl": "assets/uploads/1795906160825-logo.jpg",
+    "logoUrl": "assets/uploads/1795947681991-img_5723.png",
     "faviconUrl": "assets/favicon.ico",
     "companyNumber": "00000000",
     "vatNumber": "GB000000000",
-    "copyrightHolder": "Business Name Limited"
+    "copyrightHolder": "Unicraft Solutions Limited ©️ 2026"
   },
   "theme": {
     "primaryColor": "#0F172A",
@@ -502,7 +502,17 @@
           "heading": "Cookies",
           "body": "Our website may use cookies to enhance your user experience. These are small files stored on your device that help us remember your preferences and understand how you use our website. You can control cookie settings through your browser preferences."
         }
-      ]
+      ],
+      "typography": {
+        "headingSize": "2.1rem",
+        "headingColor": "#0F172A",
+        "headingAlign": "left",
+        "bodySize": "1rem",
+        "bodyColor": "#1E293B",
+        "bodyAlign": "left",
+        "backgroundColor": "#FFFFFF",
+        "accentColor": "#D97706"
+      }
     }
   }
 }
