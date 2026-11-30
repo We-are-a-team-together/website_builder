@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "lastUpdated": "2026-11-29T14:19:50.426Z"
+    "lastUpdated": "2026-11-30T14:49:54.106Z"
   },
   "brand": {
     "name": "Unicraft Solutions Limited",
@@ -451,7 +451,7 @@
         "subtitle": "Reach out for enquiries, project discussions, or to explore opportunities."
       },
       "enquiryForm": {
-        "formEndpoint": "https://formsubmit.co/enquiries@business-name.com",
+        "formEndpoint": "https://formsubmit.co/tofancatalin@unicraft.uk",
         "subjectOptions": [
           "General Enquiry",
           "Project Discussion",
